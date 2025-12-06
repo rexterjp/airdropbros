@@ -1,5 +1,6 @@
 
 import { Input } from './ui/input';
+import Link from 'next/link';
 
 const FooterMarquee = () => {
     const marqueeText = "⚠️ DYOR (DO YOUR OWN RESEARCH) • 🚫 NFA (NOT FINANCIAL ADVICE) • 💎 DIAMOND HANDS ONLY • 🚀 WAGMI •";
@@ -15,13 +16,13 @@ const FooterMarquee = () => {
     );
 };
 
-const FooterButton = ({ children }: { children: React.ReactNode }) => (
-    <button className="group relative block w-full">
+const FooterButton = ({ children, href }: { children: React.ReactNode, href: string }) => (
+    <Link href={href} className="group relative block w-full">
         <span className="absolute inset-0 border-[3px] border-white bg-white transition-transform transform-gpu group-hover:translate-x-1 group-hover:translate-y-1"></span>
         <span className="relative block border-[3px] border-white bg-black px-6 py-3 font-headline text-lg uppercase text-white transition-colors group-hover:bg-white group-hover:text-black">
             {children}
         </span>
-    </button>
+    </Link>
 );
 
 
@@ -40,28 +41,30 @@ export function Footer() {
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-2">
                         <div className="space-y-4">
-                            <FooterButton>Join Telegram</FooterButton>
-                            <FooterButton>Follow Twitter X</FooterButton>
-                            <FooterButton>Discord Server</FooterButton>
+                            <FooterButton href="/social/telegram">Join Telegram</FooterButton>
+                            <FooterButton href="/social/twitter">Follow Twitter X</FooterButton>
+                            <FooterButton href="/social/discord">Discord Server</FooterButton>
                         </div>
                         <div className="flex flex-col">
                             <label htmlFor="email" className="font-body text-sm uppercase mb-2">
                                 Newsletter Terminal:
                             </label>
-                            <div className="flex flex-col sm:flex-row gap-4">
+                            <form action="/social/newsletter" className="flex flex-col sm:flex-row gap-4">
                                 <Input 
                                     type="email" 
                                     id="email"
+                                    name="email"
                                     placeholder="enter_email_address_here..."
                                     className="bg-black border-[3px] border-white font-body text-white placeholder:text-gray-500 focus:ring-secondary focus:border-secondary flex-grow"
+                                    required
                                 />
-                                <button className="group relative block">
+                                <button type="submit" className="group relative block">
                                     <span className="absolute inset-0 border-[3px] border-secondary bg-secondary transition-transform transform-gpu group-hover:translate-x-1 group-hover:translate-y-1"></span>
                                     <span className="relative block border-[3px] border-secondary bg-black px-6 py-2.5 font-headline text-base uppercase text-secondary transition-colors group-hover:bg-secondary group-hover:text-black">
                                         Subscribe
                                     </span>
                                 </button>
-                            </div>
+                            </form>
                         </div>
                     </div>
                 </div>
