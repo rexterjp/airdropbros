@@ -6,7 +6,6 @@ import { notFound, useParams } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { StrategyChecklist } from '@/components/StrategyChecklist';
 import { QuickLinks } from '@/components/QuickLinks';
 
 // This is the actual client component that renders the page.
@@ -43,10 +42,13 @@ function AirdropDetailClient() {
       </div>
       
       {/* Centered Retro Document Card */}
-      <div className="relative z-10 flex justify-center items-start pt-24">
+      <div className="relative z-10 flex flex-col items-center justify-start pt-24">
         <div className="bg-white border-4 border-black shadow-[8px_8px_0px_#000] w-full max-w-2xl mx-auto">
           {/* Header */}
-          <div className="p-6 md:p-8 border-b-4 border-black">
+          <div className="relative p-6 md:p-8 border-b-4 border-black">
+            <div className="absolute top-4 right-4 z-20 hidden lg:block">
+              <QuickLinks direction="vertical" />
+            </div>
             <h1 className="font-headline text-5xl md:text-7xl uppercase text-black">
               {airdrop.name}
             </h1>
@@ -105,8 +107,12 @@ function AirdropDetailClient() {
             </a>
           </div>
         </div>
+
+        {/* QuickLinks for mobile */}
+        <div className="lg:hidden mt-8 w-full">
+           <QuickLinks direction="horizontal" />
+        </div>
       </div>
-      <QuickLinks />
     </div>
   );
 }
@@ -115,5 +121,3 @@ function AirdropDetailClient() {
 export default function AirdropPage() {
   return <AirdropDetailClient />;
 }
-
-    
