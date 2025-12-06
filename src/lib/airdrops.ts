@@ -22,7 +22,7 @@ export const airdrops: Airdrop[] = [
     status: 'MASIH EARLY',
     cost: '$0',
     hype: 9,
-    color: 'bg-purple-500',
+    color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
   },
   {
@@ -44,7 +44,7 @@ export const airdrops: Airdrop[] = [
     status: 'UDAH SNAPSHOT',
     cost: '$10+',
     hype: 8,
-    color: 'bg-accent-pink',
+    color: 'bg-accent-green',
     actionText: 'GASSKEUN',
   },
   {
@@ -66,7 +66,7 @@ export const airdrops: Airdrop[] = [
     status: 'OTW CAIR',
     cost: '$2+',
     hype: 7,
-    color: 'bg-electric-blue',
+    color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
   },
   {
@@ -77,7 +77,7 @@ export const airdrops: Airdrop[] = [
     status: 'MASIH EARLY',
     cost: '$$$',
     hype: 10,
-    color: 'bg-gray-800',
+    color: 'bg-accent-green',
     actionText: 'LIHAT TUTOR',
   },
     {
@@ -99,7 +99,7 @@ export const airdrops: Airdrop[] = [
     status: 'MASIH EARLY',
     cost: '$0',
     hype: 8,
-    color: 'bg-accent-pink',
+    color: 'bg-accent-green',
     actionText: 'LIHAT TUTOR',
   },
 ];
