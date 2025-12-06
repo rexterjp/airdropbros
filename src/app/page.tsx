@@ -8,6 +8,7 @@ import { Stickers } from '@/components/Stickers';
 import { airdrops } from '@/lib/airdrops';
 import type { AirdropCategory } from '@/lib/airdrops';
 import { BackedByMarquee } from '@/components/BackedByMarquee';
+import { Founders } from '@/components/Founders';
 import { Pagination } from '@/components/Pagination';
 
 const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'RETRO', 'FAUCET'];
@@ -62,6 +63,7 @@ export default function Home() {
                 onPageChange={handlePageChange}
             />
         )}
+        <Founders />
       </main>
       <Stickers />
     </div>

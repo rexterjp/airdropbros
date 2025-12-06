@@ -1,0 +1,14 @@
+{
+  "founder1": {
+    "src": "https://picsum.photos/seed/founder1/400/400",
+    "width": 400,
+    "height": 400,
+    "aiHint": "cyberpunk character"
+  },
+  "founder2": {
+    "src": "https://picsum.photos/seed/founder2/400/400",
+    "width": 400,
+    "height": 400,
+    "aiHint": "hacker profile"
+  }
+}
