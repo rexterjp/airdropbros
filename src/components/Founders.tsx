@@ -27,7 +27,7 @@ const FounderCard = ({ founder }: { founder: any }) => {
         </div>
 
         <div className="md:col-span-2">
-          <h3 className="font-headline text-5xl uppercase">{founder.name}</h3>
+          <h3 className="font-headline text-3xl uppercase">{founder.name}</h3>
           
           <div className="font-body text-sm mt-4 border-y-2 border-black py-2 space-y-1">
             <div className="flex justify-between"><span>CLASS:</span> <span className="font-bold">{founder.stats.class}</span></div>
@@ -63,7 +63,7 @@ const FounderCard = ({ founder }: { founder: any }) => {
 };
 
 const founderData = {
-    name: 'DEGEN LORD',
+    name: 'Candra Pramudya Arunita',
     stats: {
       class: 'SOLO_HUNTER',
       xp: 'MAX',
