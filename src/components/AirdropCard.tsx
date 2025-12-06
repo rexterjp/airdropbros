@@ -20,11 +20,11 @@ export function AirdropCard({ airdrop }: { airdrop: Airdrop }) {
             
             <div className={`relative z-10 flex flex-col justify-between h-full ${textColor}`}>
                 <div>
-                    <div className="flex justify-between items-start">
-                        <span className="font-headline text-xs inline-block border-2 border-current px-2 py-0.5 animate-blink bg-black/20">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start">
+                        <span className="font-headline text-xs inline-block border-2 border-current px-2 py-0.5 animate-blink bg-black/20 self-start">
                             [TIER {airdrop.tier}]
                         </span>
-                        <span className="font-body text-xs font-bold uppercase">{airdrop.status}</span>
+                        <span className="font-body text-xs font-bold uppercase mt-2 sm:mt-0">{airdrop.status}</span>
                     </div>
 
                     <h2 className="font-headline text-4xl md:text-6xl uppercase my-6 md:my-8 break-words text-center">
