@@ -28,7 +28,7 @@ const FounderCard = ({ founder }: { founder: any }) => {
               <span>VERIFIED DEGEN</span>
           </div>
 
-          <h3 className="font-headline text-3xl uppercase mt-8 md:mt-0">{founder.name}</h3>
+          <h3 className="font-headline text-3xl uppercase mt-8">{founder.name}</h3>
           
           <div className="font-body text-sm mt-4 border-y-2 border-black py-2 space-y-1">
             <div className="flex justify-between"><span>CLASS:</span> <span className="font-bold">{founder.stats.class}</span></div>
