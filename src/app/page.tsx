@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -8,6 +7,7 @@ import { AirdropGrid } from '@/components/AirdropGrid';
 import { Stickers } from '@/components/Stickers';
 import { airdrops } from '@/lib/airdrops';
 import type { AirdropCategory } from '@/lib/airdrops';
+import { BackedByMarquee } from '@/components/BackedByMarquee';
 
 const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'RETRO', 'FAUCET'];
 
@@ -22,6 +22,7 @@ export default function Home() {
     <div className="relative overflow-x-hidden bg-background min-h-screen">
       <main className="relative z-10 mx-auto max-w-7xl px-4 py-8 md:px-6 lg:px-8">
         <Hero />
+        <BackedByMarquee />
         <FilterBar 
           categories={ALL_CATEGORIES}
           activeCategory={filter}
