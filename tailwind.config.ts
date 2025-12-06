@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -10,9 +11,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
-        code: ['monospace'],
+        headline: ['Oswald', 'sans-serif'],
+        body: ['Space Mono', 'monospace'],
+        marquee: ['Space Grotesk', 'sans-serif'],
+      },
+      boxShadow: {
+        hard: '6px 6px 0px #000',
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -48,23 +52,11 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
-        chart: {
-          '1': 'hsl(var(--chart-1))',
-          '2': 'hsl(var(--chart-2))',
-          '3': 'hsl(var(--chart-3))',
-          '4': 'hsl(var(--chart-4))',
-          '5': 'hsl(var(--chart-5))',
-        },
-        sidebar: {
-          DEFAULT: 'hsl(var(--sidebar-background))',
-          foreground: 'hsl(var(--sidebar-foreground))',
-          primary: 'hsl(var(--sidebar-primary))',
-          'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
-          accent: 'hsl(var(--sidebar-accent))',
-          'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
-          border: 'hsl(var(--sidebar-border))',
-          ring: 'hsl(var(--sidebar-ring))',
-        },
+        'accent-pink': 'hsl(var(--primary))',
+        'accent-green': 'hsl(var(--secondary))',
+        'accent-yellow': 'hsl(var(--muted))',
+        'electric-blue': '#2E5CFF',
+        purple: '#9333ea',
       },
       borderRadius: {
         lg: 'var(--radius)',
