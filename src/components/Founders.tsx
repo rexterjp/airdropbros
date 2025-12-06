@@ -1,13 +1,14 @@
 'use client';
 import Image from 'next/image';
 import { Copy, Star, Twitter } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 const FounderCard = ({ founder }: { founder: any }) => {
   if (!founder.image) {
     return null; // Or a loading state
   }
   return (
-    <div className="bg-white border-[5px] border-black shadow-[8px_8px_0px_hsl(var(--secondary))] text-black p-6 relative break-inside-avoid">
+    <div className="bg-white border-[5px] border-black shadow-[8px_8px_0px_hsl(var(--secondary))] text-black p-6 relative max-w-2xl mx-auto">
         <div className="absolute top-4 right-4 flex items-center gap-2 font-body text-xs bg-black text-white px-2 py-1">
             <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
             <span>VERIFIED DEGEN</span>
@@ -26,7 +27,7 @@ const FounderCard = ({ founder }: { founder: any }) => {
         </div>
 
         <div className="md:col-span-2">
-          <h3 className="font-headline text-4xl uppercase">{founder.name}</h3>
+          <h3 className="font-headline text-5xl uppercase">{founder.name}</h3>
           
           <div className="font-body text-sm mt-4 border-y-2 border-black py-2 space-y-1">
             <div className="flex justify-between"><span>CLASS:</span> <span className="font-bold">{founder.stats.class}</span></div>
@@ -61,30 +62,17 @@ const FounderCard = ({ founder }: { founder: any }) => {
   );
 };
 
-const foundersData = [
-  {
-    name: 'Satoshi',
+const founderData = {
+    name: 'DEGEN LORD',
     stats: {
-      class: 'DEGEN_WARLORD',
-      xp: 9999,
-      skill: 'GEM HUNTING',
-      weakness: 'RUG PULLS',
+      class: 'SOLO_HUNTER',
+      xp: 'MAX',
+      skill: 'FINDING GEM',
+      weakness: 'FOMO',
     },
-    bio: 'Full-time airdrop hunter. Tidur cuma 4 jam, sisanya nge-faucet. Berhasil TP di Arbitrum & Optimism. Sekarang lagi pantau Monad.',
-    imageKey: 'founder1',
-  },
-  {
-    name: 'Vitalik',
-    stats: {
-      class: 'CODE_SHAMAN',
-      xp: 8750,
-      skill: 'ALPHA LEAKING',
-      weakness: 'HIGH GAS FEES',
-    },
-    bio: 'Pawang smart contract & pembisik para VC. Kalau dia udah bersabda di Twitter, market pasti goyang. Hobinya deploy token meme.',
-    imageKey: 'founder2',
-  },
-];
+    bio: 'Founder of Airdrop Hunter. Dedikasi penuh cari cuan early-stage. Misi: Bawa komunitas JP bareng.',
+    imageKey: 'founderProfile',
+};
 
 const DegenMarquee = () => {
     const marqueeText = "BUILT BY DEGENS • FOR DEGENS • TRUST CODE • NOT HUMANS •";
@@ -102,19 +90,17 @@ const DegenMarquee = () => {
     );
 };
 
-import { useEffect, useState } from 'react';
-
 export function Founders() {
-  const [hydratedFounders, setHydratedFounders] = useState<any[]>([]);
+  const [hydratedFounder, setHydratedFounder] = useState<any | null>(null);
 
   useEffect(() => {
     import('@/lib/placeholder-images.json').then(placeholderImagesModule => {
       const placeholderImages = placeholderImagesModule.default;
-      const dataWithImages = foundersData.map(founder => ({
-        ...founder,
-        image: (placeholderImages as any)[founder.imageKey],
-      }));
-      setHydratedFounders(dataWithImages);
+      const dataWithImage = {
+        ...founderData,
+        image: (placeholderImages as any)[founderData.imageKey],
+      };
+      setHydratedFounder(dataWithImage);
     });
   }, []);
 
@@ -129,8 +115,8 @@ export function Founders() {
                 <span className="text-stroke-white">CALLERS</span>
             </h2>
 
-            <div className="columns-1 lg:columns-2 gap-8 space-y-8">
-                {hydratedFounders.map(founder => <FounderCard key={founder.name} founder={founder} />)}
+            <div className="space-y-8">
+                {hydratedFounder && <FounderCard founder={hydratedFounder} />}
             </div>
         </div>
         
