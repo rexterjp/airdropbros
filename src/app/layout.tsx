@@ -3,6 +3,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Footer } from '@/components/Footer';
+import { TelegramThemeProvider } from '@/components/TelegramThemeProvider';
 
 export const metadata: Metadata = {
   title: 'Airdrop Zine',
@@ -23,9 +24,11 @@ export default function RootLayout({
         <script src="https://telegram.org/js/telegram-web-app.js" async></script>
       </head>
       <body className="font-body antialiased">
-        {children}
-        <Footer />
-        <Toaster />
+        <TelegramThemeProvider>
+          {children}
+          <Footer />
+          <Toaster />
+        </TelegramThemeProvider>
       </body>
     </html>
   );
