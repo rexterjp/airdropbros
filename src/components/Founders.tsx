@@ -23,7 +23,7 @@ const FounderCard = ({ founder }: { founder: any }) => {
         </div>
 
         <div className="md:col-span-2 relative">
-          <div className="absolute top-0 right-0 flex items-center gap-2 font-body text-xs bg-black text-white px-2 py-1">
+          <div className="absolute -top-2 right-0 flex items-center gap-2 font-body text-xs bg-black text-white px-2 py-1">
               <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
               <span>VERIFIED DEGEN</span>
           </div>
