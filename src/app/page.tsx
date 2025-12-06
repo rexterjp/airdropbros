@@ -8,12 +8,14 @@ import { Stickers } from '@/components/Stickers';
 import { airdrops } from '@/lib/airdrops';
 import type { AirdropCategory } from '@/lib/airdrops';
 import { BackedByMarquee } from '@/components/BackedByMarquee';
-import { Button } from '@/components/ui/button';
+import { Pagination } from '@/components/Pagination';
 
 const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'RETRO', 'FAUCET'];
+const ITEMS_PER_PAGE = 12;
 
 export default function Home() {
   const [filter, setFilter] = useState<AirdropCategory | 'ALL'>('ALL');
+  const [currentPage, setCurrentPage] = useState(1);
 
   const filteredAirdrops = useMemo(() => {
     return filter === 'ALL'
@@ -21,8 +23,25 @@ export default function Home() {
       : airdrops.filter(a => a.category === filter);
   }, [filter]);
 
+  const totalPages = Math.ceil(filteredAirdrops.length / ITEMS_PER_PAGE);
+
+  const paginatedAirdrops = useMemo(() => {
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = startIndex + ITEMS_PER_PAGE;
+    return filteredAirdrops.slice(startIndex, endIndex);
+  }, [currentPage, filteredAirdrops]);
+
   const handleCategoryChange = (category: AirdropCategory | 'ALL') => {
     setFilter(category);
+    setCurrentPage(1); // Reset to first page on filter change
+  }
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    const catalog = document.getElementById('catalog');
+    if (catalog) {
+      catalog.scrollIntoView({ behavior: 'smooth' });
+    }
   }
 
   return (
@@ -35,7 +54,14 @@ export default function Home() {
           activeCategory={filter}
           onCategoryChange={handleCategoryChange}
         />
-        <AirdropGrid airdrops={filteredAirdrops} />
+        <AirdropGrid airdrops={paginatedAirdrops} />
+        {totalPages > 1 && (
+            <Pagination 
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+            />
+        )}
       </main>
       <Stickers />
     </div>
