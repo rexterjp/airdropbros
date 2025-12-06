@@ -9,10 +9,6 @@ const FounderCard = ({ founder }: { founder: any }) => {
   }
   return (
     <div className="bg-white border-[5px] border-black shadow-[8px_8px_0px_hsl(var(--secondary))] text-black p-6 relative max-w-2xl mx-auto">
-        <div className="absolute top-4 right-4 flex items-center gap-2 font-body text-xs bg-black text-white px-2 py-1">
-            <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
-            <span>VERIFIED DEGEN</span>
-        </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="group relative aspect-square md:col-span-1">
           <Image
@@ -26,8 +22,13 @@ const FounderCard = ({ founder }: { founder: any }) => {
           <div className="absolute inset-0 bg-black opacity-20 group-hover:opacity-0 mix-blend-multiply"></div>
         </div>
 
-        <div className="md:col-span-2">
-          <h3 className="font-headline text-3xl uppercase">{founder.name}</h3>
+        <div className="md:col-span-2 relative">
+          <div className="absolute -top-2 right-0 flex items-center gap-2 font-body text-xs bg-black text-white px-2 py-1">
+              <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
+              <span>VERIFIED DEGEN</span>
+          </div>
+
+          <h3 className="font-headline text-3xl uppercase mt-8 md:mt-0">{founder.name}</h3>
           
           <div className="font-body text-sm mt-4 border-y-2 border-black py-2 space-y-1">
             <div className="flex justify-between"><span>CLASS:</span> <span className="font-bold">{founder.stats.class}</span></div>
