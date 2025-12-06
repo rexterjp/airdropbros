@@ -11,7 +11,30 @@ export type Airdrop = {
   hype: number;
   color: string;
   actionText: 'GASSKEUN' | 'LIHAT TUTOR';
+  raised: string;
+  backer: string;
+  chain: string;
+  scamRisk: 'LOW' | 'MEDIUM' | 'HIGH';
+  strategy: StrategyStep[];
 };
+
+export type StrategyStep = {
+  title: string;
+  description: string;
+  action?: {
+    text: string;
+    url: string;
+  }
+}
+
+const monadStrategy: StrategyStep[] = [
+    { title: 'Add RPC Network', description: 'Step 1: Wajib add network dulu bang.', action: { text: 'ADD TO METAMASK', url: '#' } },
+    { title: 'Request Faucet', description: 'Step 2: Minta token testnet di Discord.', action: { text: 'GO TO DISCORD', url: '#' } },
+    { title: 'Bridge Assets', description: 'Bridge Sepolia ETH to Monad.' },
+    { title: 'Swap on Ambient', description: 'Gas swap tipis-tipis biar kedata (5-10 txs).', action: { text: 'SWAP NOW', url: '#' } },
+    { title: 'Deploy Contract', description: 'Note: Jangan lupa deploy contract kalau bisa. Optional tapi ngeri.' },
+];
+
 
 export const airdrops: Airdrop[] = [
   {
@@ -24,6 +47,11 @@ export const airdrops: Airdrop[] = [
     hype: 9,
     color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
+    raised: '$225M',
+    backer: 'Paradigm',
+    chain: 'L1 EVM',
+    scamRisk: 'LOW',
+    strategy: monadStrategy,
   },
   {
     name: 'Berachain',
@@ -35,6 +63,11 @@ export const airdrops: Airdrop[] = [
     hype: 10,
     color: 'bg-accent-yellow',
     actionText: 'LIHAT TUTOR',
+    raised: '$42M',
+    backer: 'Polychain',
+    chain: 'L1 EVM',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'LayerZero',
@@ -46,6 +79,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-green',
     actionText: 'GASSKEUN',
+    raised: '$263M',
+    backer: 'a16z',
+    chain: 'Omnichain',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'ZkSync',
@@ -57,6 +95,11 @@ export const airdrops: Airdrop[] = [
     hype: 9,
     color: 'bg-accent-green',
     actionText: 'LIHAT TUTOR',
+    raised: '$458M',
+    backer: 'a16z',
+    chain: 'L2 ZK-Rollup',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Starknet',
@@ -68,6 +111,11 @@ export const airdrops: Airdrop[] = [
     hype: 7,
     color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
+    raised: '$282.5M',
+    backer: 'Paradigm',
+    chain: 'L2 ZK-Rollup',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'EigenLayer',
@@ -79,6 +127,11 @@ export const airdrops: Airdrop[] = [
     hype: 10,
     color: 'bg-accent-green',
     actionText: 'LIHAT TUTOR',
+    raised: '$164.5M',
+    backer: 'a16z',
+    chain: 'Restaking',
+    scamRisk: 'LOW',
+    strategy: [],
   },
     {
     name: 'Scroll',
@@ -90,6 +143,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
+    raised: '$80M',
+    backer: 'Polychain',
+    chain: 'L2 ZK-Rollup',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Fuel',
@@ -101,6 +159,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-green',
     actionText: 'LIHAT TUTOR',
+    raised: '$81.5M',
+    backer: 'Blockchain Capital',
+    chain: 'L2 Optimistic',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Taiko',
@@ -112,6 +175,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-green',
     actionText: 'GASSKEUN',
+    raised: '$37M',
+    backer: 'Sequoia',
+    chain: 'L2 ZK-Rollup',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Zora',
@@ -123,6 +191,11 @@ export const airdrops: Airdrop[] = [
     hype: 7,
     color: 'bg-accent-yellow',
     actionText: 'LIHAT TUTOR',
+    raised: '$60M',
+    backer: 'Paradigm',
+    chain: 'L2 / NFT',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Blast',
@@ -134,6 +207,11 @@ export const airdrops: Airdrop[] = [
     hype: 9,
     color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
+    raised: '$20M',
+    backer: 'Paradigm',
+    chain: 'L2 Optimistic',
+    scamRisk: 'MEDIUM',
+    strategy: [],
   },
   {
     name: 'Wormhole',
@@ -145,6 +223,11 @@ export const airdrops: Airdrop[] = [
     hype: 9,
     color: 'bg-accent-green',
     actionText: 'LIHAT TUTOR',
+    raised: '$225M',
+    backer: 'Coinbase Ventures',
+    chain: 'Bridge',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Aptos',
@@ -156,6 +239,11 @@ export const airdrops: Airdrop[] = [
     hype: 7,
     color: 'bg-accent-green',
     actionText: 'GASSKEUN',
+    raised: '$350M',
+    backer: 'a16z',
+    chain: 'L1',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Sui',
@@ -167,6 +255,11 @@ export const airdrops: Airdrop[] = [
     hype: 6,
     color: 'bg-accent-yellow',
     actionText: 'LIHAT TUTOR',
+    raised: '$336M',
+    backer: 'a16z',
+    chain: 'L1',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Aleo',
@@ -178,6 +271,11 @@ export const airdrops: Airdrop[] = [
     hype: 9,
     color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
+    raised: '$298M',
+    backer: 'a16z',
+    chain: 'L1 Privacy',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Celestia',
@@ -189,6 +287,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-green',
     actionText: 'LIHAT TUTOR',
+    raised: '$56.5M',
+    backer: 'Bain Capital',
+    chain: 'Modular',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Linea',
@@ -200,6 +303,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-green',
     actionText: 'GASSKEUN',
+    raised: '$725M',
+    backer: 'Consensys',
+    chain: 'L2 ZK-Rollup',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Base',
@@ -211,6 +319,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-yellow',
     actionText: 'LIHAT TUTOR',
+    raised: 'N/A',
+    backer: 'Coinbase',
+    chain: 'L2 Optimistic',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Manta',
@@ -222,6 +335,11 @@ export const airdrops: Airdrop[] = [
     hype: 7,
     color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
+    raised: '$60.4M',
+    backer: 'Polychain',
+    chain: 'L2 ZK-Rollup',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Polyhedra',
@@ -233,6 +351,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-green',
     actionText: 'LIHAT TUTOR',
+    raised: '$45M',
+    backer: 'Binance Labs',
+    chain: 'Interop',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Mode',
@@ -244,6 +367,11 @@ export const airdrops: Airdrop[] = [
     hype: 6,
     color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
+    raised: '$6M',
+    backer: 'Optimism',
+    chain: 'L2',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Xterio',
@@ -255,6 +383,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-green',
     actionText: 'LIHAT TUTOR',
+    raised: '$55M',
+    backer: 'Binance Labs',
+    chain: 'L2 / Gaming',
+    scamRisk: 'MEDIUM',
+    strategy: [],
   },
   {
     name: 'Dymension',
@@ -266,6 +399,11 @@ export const airdrops: Airdrop[] = [
     hype: 7,
     color: 'bg-accent-green',
     actionText: 'GASSKEUN',
+    raised: '$6.7M',
+    backer: 'Big Brain',
+    chain: 'Modular',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Frame',
@@ -277,6 +415,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-yellow',
     actionText: 'LIHAT TUTOR',
+    raised: 'N/A',
+    backer: 'Electric Capital',
+    chain: 'L2 / NFT',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Hyperlane',
@@ -288,6 +431,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
+    raised: '$18.5M',
+    backer: 'Variant',
+    chain: 'Interop',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Magic Eden',
@@ -299,6 +447,11 @@ export const airdrops: Airdrop[] = [
     hype: 7,
     color: 'bg-accent-green',
     actionText: 'LIHAT TUTOR',
+    raised: '$157M',
+    backer: 'Paradigm',
+    chain: 'Marketplace',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Tensor',
@@ -310,6 +463,11 @@ export const airdrops: Airdrop[] = [
     hype: 7,
     color: 'bg-accent-green',
     actionText: 'GASSKEUN',
+    raised: '$3M',
+    backer: 'Placeholder',
+    chain: 'Marketplace',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Parcl',
@@ -321,6 +479,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-yellow',
     actionText: 'LIHAT TUTOR',
+    raised: '$11.6M',
+    backer: 'Coinbase Ventures',
+    chain: 'DeFi / RWA',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Kamino',
@@ -332,6 +495,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
+    raised: 'N/A',
+    backer: 'Solana',
+    chain: 'DeFi',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Drift',
@@ -343,6 +511,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-green',
     actionText: 'LIHAT TUTOR',
+    raised: '$27.3M',
+    backer: 'a16z',
+    chain: 'DeFi / Perp',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'MarginFi',
@@ -354,6 +527,11 @@ export const airdrops: Airdrop[] = [
     hype: 9,
     color: 'bg-accent-green',
     actionText: 'GASSKEUN',
+    raised: '$3M',
+    backer: 'Pantera',
+    chain: 'DeFi',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Zeta Markets',
@@ -365,6 +543,11 @@ export const airdrops: Airdrop[] = [
     hype: 7,
     color: 'bg-accent-yellow',
     actionText: 'LIHAT TUTOR',
+    raised: '$8.5M',
+    backer: 'Jump Capital',
+    chain: 'DeFi / Perp',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Nostra',
@@ -376,6 +559,11 @@ export const airdrops: Airdrop[] = [
     hype: 7,
     color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
+    raised: 'N/A',
+    backer: 'Starknet',
+    chain: 'DeFi',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Ambient',
@@ -387,6 +575,11 @@ export const airdrops: Airdrop[] = [
     hype: 6,
     color: 'bg-accent-green',
     actionText: 'LIHAT TUTOR',
+    raised: '$6.5M',
+    backer: 'BlockTower',
+    chain: 'DeFi / DEX',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Shardeum',
@@ -398,6 +591,11 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-green',
     actionText: 'GASSKEUN',
+    raised: '$23.6M',
+    backer: 'Jane Street',
+    chain: 'L1 EVM',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Babylon',
@@ -409,6 +607,11 @@ export const airdrops: Airdrop[] = [
     hype: 9,
     color: 'bg-accent-yellow',
     actionText: 'LIHAT TUTOR',
+    raised: '$26M',
+    backer: 'Binance Labs',
+    chain: 'BTC Staking',
+    scamRisk: 'LOW',
+    strategy: [],
   },
   {
     name: 'Friend Tech',
@@ -420,5 +623,12 @@ export const airdrops: Airdrop[] = [
     hype: 10,
     color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
+    raised: 'N/A',
+    backer: 'Paradigm',
+    chain: 'SocialFi',
+    scamRisk: 'HIGH',
+    strategy: [],
   },
 ];
+
+    
