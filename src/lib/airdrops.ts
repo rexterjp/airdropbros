@@ -35,6 +35,79 @@ const monadStrategy: StrategyStep[] = [
     { title: 'Deploy Contract', description: 'Note: Jangan lupa deploy contract kalau bisa. Optional tapi ngeri.' },
 ];
 
+const berachainStrategy: StrategyStep[] = [
+    { title: 'Request BERA Faucet', description: 'Minta token testnet BERA setiap 8 jam sekali.', action: { text: 'GO TO FAUCET', url: '#' } },
+    { title: 'Swap di BEX', description: 'Tukarkan BERA dengan token lain seperti HONEY dan STGUSDC.', action: { text: 'SWAP DI BEX', url: '#' } },
+    { title: 'Supply/Borrow di Bend', description: 'Gunakan STGUSDC atau HONEY untuk supply atau borrow.' },
+    { title: 'Mint HONEY', description: 'Mint stablecoin HONEY menggunakan STGUSDC.' },
+    { title: 'Buka Posisi di Berps', description: 'Lakukan trading perpetual dengan leverage di Berps.' },
+];
+
+const layerzeroStrategy: StrategyStep[] = [
+    { title: 'Check Alokasi', description: 'Snapshot sudah dilakukan. Cek alokasi airdrop Anda di situs resmi.', action: { text: 'CHECK ELIGIBILITY', url: '#' } },
+    { title: 'Tunggu Pengumuman Claim', description: 'Pantau terus pengumuman resmi untuk proses klaim token ZRO.' },
+];
+
+const zksyncStrategy: StrategyStep[] = [
+    { title: 'Check Alokasi', description: 'Snapshot sudah dilakukan. Cek alokasi airdrop Anda di situs resmi.', action: { text: 'CHECK ELIGIBILITY', url: '#' } },
+    { title: 'Tunggu Pengumuman Claim', description: 'Pantau terus pengumuman resmi untuk proses klaim token ZK.' },
+];
+
+const starknetStrategy: StrategyStep[] = [
+    { title: 'Check Alokasi', description: 'Snapshot sudah dilakukan. Cek alokasi airdrop Anda di situs resmi.', action: { text: 'CHECK ELIGIBILITY', url: '#' } },
+    { title: 'Tunggu Pengumuman Claim', description: 'Pantau terus pengumuman resmi untuk proses klaim token STRK.' },
+];
+
+const eigenlayerStrategy: StrategyStep[] = [
+    { title: 'Restake ETH', description: 'Lakukan restaking ETH native atau Liquid Staking Token (LST) seperti stETH, rETH.', action: { text: 'RESTAKE NOW', url: '#' } },
+    { title: 'Kumpulkan Poin', description: 'Poin diakumulasi berdasarkan jumlah dan durasi staking Anda.' },
+    { title: 'Gunakan AVS', description: 'Gunakan aplikasi yang dibangun di atas EigenLayer (AVS) seperti KelpDAO atau Pendle.' },
+];
+
+const scrollStrategy: StrategyStep[] = [
+    { title: 'Bridge ke Scroll', description: 'Gunakan bridge resmi untuk memindahkan ETH dari Ethereum ke Scroll.', action: { text: 'BRIDGE NOW', url: '#' } },
+    { title: 'Lakukan Swap', description: 'Gunakan DEX di Scroll seperti SyncSwap atau Ambient untuk melakukan beberapa transaksi.' },
+    { title: 'Sediakan Likuiditas', description: 'Tambahkan likuiditas ke pool di salah satu DEX.' },
+    { title: 'Mint NFT', description: 'Cari dan mint NFT di marketplace seperti Zonic.' },
+];
+
+const fuelStrategy: StrategyStep[] = [
+    { title: 'Install Wallet', description: 'Install Fuel Wallet atau Fuelet Wallet dari browser store.', action: { text: 'GET WALLET', url: '#' } },
+    { title: 'Request Faucet', description: 'Minta token testnet melalui situs faucet resmi.' },
+    { title: 'Gunakan dApps', description: 'Interaksi dengan dApps di ekosistem Fuel seperti Spark (DEX) dan lain-lain.' },
+];
+
+const taikoStrategy: StrategyStep[] = [
+    { title: 'Add RPC & Faucet', description: 'Tambahkan jaringan testnet Taiko dan minta token faucet.', action: { text: 'LEARN HOW', url: '#' } },
+    { title: 'Bridge Aset', description: 'Gunakan bridge resmi untuk memindahkan aset antar layer.' },
+    { title: 'Swap & Add LP', description: 'Lakukan swap dan sediakan likuiditas di DEX yang tersedia.' },
+    { title: 'Deploy Contract', description: 'Deploy smart contract sederhana untuk menambah bobot transaksi.' },
+];
+
+const zoraStrategy: StrategyStep[] = [
+    { title: 'Bridge ke Zora', description: 'Gunakan bridge resmi untuk memindahkan ETH ke Zora Network.', action: { text: 'BRIDGE TO ZORA', url: '#' } },
+    { title: 'Mint NFT Gratis', description: 'Cari dan mint beberapa NFT gratis (Free Mints) di platform Zora.' },
+    { title: 'Buat Koleksi NFT', description: 'Buat koleksi NFT Anda sendiri di Zora.' },
+    { title: 'Interaksi Harian/Mingguan', description: 'Lakukan transaksi secara rutin untuk membangun histori on-chain.' },
+];
+
+const defaultSnapshotStrategy: StrategyStep[] = [
+    { title: 'Snapshot Selesai', description: 'Proses snapshot untuk airdrop ini telah selesai.' },
+    { title: 'Tunggu Info Klaim', description: 'Pantau pengumuman resmi untuk mengetahui cara dan waktu klaim token.' },
+];
+
+const defaultMainnetStrategy: StrategyStep[] = [
+    { title: 'Bridge Aset', description: 'Pindahkan aset ke jaringan yang dituju menggunakan bridge resmi atau Stargate.', action: { text: 'USE BRIDGE', url: '#' } },
+    { title: 'Swap & LP', description: 'Lakukan swap dan sediakan likuiditas di DEX utama ekosistem.' },
+    { title: 'Lending/Borrowing', description: 'Gunakan platform lending untuk meminjamkan atau meminjam aset.' },
+];
+
+const defaultTestnetStrategy: StrategyStep[] = [
+    { title: 'Install Wallet', description: 'Pasang wallet yang sesuai dengan jaringan testnet.', action: { text: 'FIND WALLET', url: '#' } },
+    { title: 'Minta Token Faucet', description: 'Kunjungi situs faucet atau Discord untuk mendapatkan token testnet.' },
+    { title: 'Jelajahi Ekosistem', description: 'Gunakan berbagai dApps (DEX, Lending, NFT) yang tersedia di testnet.' },
+];
+
 
 export const airdrops: Airdrop[] = [
   {
@@ -67,7 +140,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Polychain',
     chain: 'L1 EVM',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: berachainStrategy,
   },
   {
     name: 'LayerZero',
@@ -83,7 +156,7 @@ export const airdrops: Airdrop[] = [
     backer: 'a16z',
     chain: 'Omnichain',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: layerzeroStrategy,
   },
   {
     name: 'ZkSync',
@@ -99,7 +172,7 @@ export const airdrops: Airdrop[] = [
     backer: 'a16z',
     chain: 'L2 ZK-Rollup',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: zksyncStrategy,
   },
   {
     name: 'Starknet',
@@ -115,7 +188,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Paradigm',
     chain: 'L2 ZK-Rollup',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: starknetStrategy,
   },
   {
     name: 'EigenLayer',
@@ -131,7 +204,7 @@ export const airdrops: Airdrop[] = [
     backer: 'a16z',
     chain: 'Restaking',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: eigenlayerStrategy,
   },
     {
     name: 'Scroll',
@@ -147,7 +220,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Polychain',
     chain: 'L2 ZK-Rollup',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: scrollStrategy,
   },
   {
     name: 'Fuel',
@@ -163,7 +236,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Blockchain Capital',
     chain: 'L2 Optimistic',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: fuelStrategy,
   },
   {
     name: 'Taiko',
@@ -179,7 +252,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Sequoia',
     chain: 'L2 ZK-Rollup',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: taikoStrategy,
   },
   {
     name: 'Zora',
@@ -195,7 +268,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Paradigm',
     chain: 'L2 / NFT',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: zoraStrategy,
   },
   {
     name: 'Blast',
@@ -211,7 +284,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Paradigm',
     chain: 'L2 Optimistic',
     scamRisk: 'MEDIUM',
-    strategy: [],
+    strategy: defaultSnapshotStrategy,
   },
   {
     name: 'Wormhole',
@@ -227,7 +300,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Coinbase Ventures',
     chain: 'Bridge',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultSnapshotStrategy,
   },
   {
     name: 'Aptos',
@@ -243,7 +316,7 @@ export const airdrops: Airdrop[] = [
     backer: 'a16z',
     chain: 'L1',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultSnapshotStrategy,
   },
   {
     name: 'Sui',
@@ -259,7 +332,7 @@ export const airdrops: Airdrop[] = [
     backer: 'a16z',
     chain: 'L1',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultMainnetStrategy,
   },
   {
     name: 'Aleo',
@@ -275,7 +348,7 @@ export const airdrops: Airdrop[] = [
     backer: 'a16z',
     chain: 'L1 Privacy',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultTestnetStrategy,
   },
   {
     name: 'Celestia',
@@ -291,7 +364,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Bain Capital',
     chain: 'Modular',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultSnapshotStrategy,
   },
   {
     name: 'Linea',
@@ -307,7 +380,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Consensys',
     chain: 'L2 ZK-Rollup',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultMainnetStrategy,
   },
   {
     name: 'Base',
@@ -323,7 +396,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Coinbase',
     chain: 'L2 Optimistic',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultMainnetStrategy,
   },
   {
     name: 'Manta',
@@ -339,7 +412,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Polychain',
     chain: 'L2 ZK-Rollup',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultSnapshotStrategy,
   },
   {
     name: 'Polyhedra',
@@ -355,7 +428,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Binance Labs',
     chain: 'Interop',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultMainnetStrategy,
   },
   {
     name: 'Mode',
@@ -371,7 +444,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Optimism',
     chain: 'L2',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultMainnetStrategy,
   },
   {
     name: 'Xterio',
@@ -387,7 +460,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Binance Labs',
     chain: 'L2 / Gaming',
     scamRisk: 'MEDIUM',
-    strategy: [],
+    strategy: defaultTestnetStrategy,
   },
   {
     name: 'Dymension',
@@ -403,7 +476,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Big Brain',
     chain: 'Modular',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultSnapshotStrategy,
   },
   {
     name: 'Frame',
@@ -419,7 +492,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Electric Capital',
     chain: 'L2 / NFT',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultMainnetStrategy,
   },
   {
     name: 'Hyperlane',
@@ -435,7 +508,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Variant',
     chain: 'Interop',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultMainnetStrategy,
   },
   {
     name: 'Magic Eden',
@@ -451,7 +524,10 @@ export const airdrops: Airdrop[] = [
     backer: 'Paradigm',
     chain: 'Marketplace',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: [
+        { title: 'Trade NFT', description: 'Lakukan jual beli NFT di platform Magic Eden untuk mengumpulkan Diamond.' },
+        { title: 'Lengkapi Quest', description: 'Selesaikan misi yang ada di platform untuk mendapatkan bonus Diamond.' },
+    ],
   },
   {
     name: 'Tensor',
@@ -467,7 +543,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Placeholder',
     chain: 'Marketplace',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultSnapshotStrategy,
   },
   {
     name: 'Parcl',
@@ -483,7 +559,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Coinbase Ventures',
     chain: 'DeFi / RWA',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultSnapshotStrategy,
   },
   {
     name: 'Kamino',
@@ -499,7 +575,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Solana',
     chain: 'DeFi',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultSnapshotStrategy,
   },
   {
     name: 'Drift',
@@ -515,7 +591,7 @@ export const airdrops: Airdrop[] = [
     backer: 'a16z',
     chain: 'DeFi / Perp',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultSnapshotStrategy,
   },
   {
     name: 'MarginFi',
@@ -531,7 +607,11 @@ export const airdrops: Airdrop[] = [
     backer: 'Pantera',
     chain: 'DeFi',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: [
+        { title: 'Lending', description: 'Supply aset Anda (misal: SOL, USDC) untuk mendapatkan poin.' },
+        { title: 'Borrowing', description: 'Pinjam aset lain dengan jaminan aset yang Anda supply.' },
+        { title: 'Staking', description: 'Stake LST (seperti mSOL) untuk poin tambahan.' },
+    ],
   },
   {
     name: 'Zeta Markets',
@@ -547,7 +627,10 @@ export const airdrops: Airdrop[] = [
     backer: 'Jump Capital',
     chain: 'DeFi / Perp',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: [
+        { title: 'Buka Posisi Trade', description: 'Lakukan trading perpetual di Zeta Markets untuk mendapatkan Z-Score.' },
+        { title: 'Volume Trading', description: 'Semakin besar volume trading, semakin besar Z-Score yang didapat.' },
+    ],
   },
   {
     name: 'Nostra',
@@ -563,7 +646,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Starknet',
     chain: 'DeFi',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultMainnetStrategy,
   },
   {
     name: 'Ambient',
@@ -579,7 +662,7 @@ export const airdrops: Airdrop[] = [
     backer: 'BlockTower',
     chain: 'DeFi / DEX',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultMainnetStrategy,
   },
   {
     name: 'Shardeum',
@@ -595,7 +678,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Jane Street',
     chain: 'L1 EVM',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultTestnetStrategy,
   },
   {
     name: 'Babylon',
@@ -611,7 +694,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Binance Labs',
     chain: 'BTC Staking',
     scamRisk: 'LOW',
-    strategy: [],
+    strategy: defaultTestnetStrategy,
   },
   {
     name: 'Friend Tech',
@@ -627,7 +710,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Paradigm',
     chain: 'SocialFi',
     scamRisk: 'HIGH',
-    strategy: [],
+    strategy: defaultSnapshotStrategy,
   },
 ];
 
