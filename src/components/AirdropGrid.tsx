@@ -15,7 +15,7 @@ export function AirdropGrid({ airdrops }: { airdrops: Airdrop[] }) {
 
   return (
     <section id="catalog" className="mt-8">
-      <div className="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6">
+      <div className="columns-2 md:columns-2 lg:columns-3 xl:columns-4 gap-6 space-y-6">
         {airdrops.map((airdrop, i) => (
           <AirdropCard key={airdrop.name} airdrop={airdrop} />
         ))}
