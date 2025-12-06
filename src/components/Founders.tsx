@@ -23,7 +23,7 @@ const FounderCard = ({ founder }: { founder: any }) => {
         </div>
 
         <div className="md:col-span-2 relative">
-          <div className="absolute -top-2 right-0 flex items-center gap-2 font-body text-xs bg-black text-white px-2 py-1">
+          <div className="absolute top-0 right-0 flex items-center gap-2 font-body text-xs bg-black text-white px-2 py-1">
               <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
               <span>VERIFIED DEGEN</span>
           </div>
@@ -41,14 +41,7 @@ const FounderCard = ({ founder }: { founder: any }) => {
             {founder.bio}
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-6">
-             <a href="#" className="group relative block w-full text-center">
-                <span className="absolute inset-0 border-[3px] border-black bg-black transition-transform transform-gpu group-hover:translate-x-1 group-hover:translate-y-1"></span>
-                <span className="relative flex items-center justify-center gap-2 border-[3px] border-black bg-white px-4 py-2 font-headline text-base uppercase text-black">
-                    <Twitter className="w-5 h-5" />
-                    Follow X
-                </span>
-            </a>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-6">
             <a href="#" className="group relative block w-full text-center">
                 <span className="absolute inset-0 border-[3px] border-black bg-black transition-transform transform-gpu group-hover:translate-x-1 group-hover:translate-y-1"></span>
                 <span className="relative flex items-center justify-center gap-2 border-[3px] border-black bg-white px-4 py-2 font-headline text-base uppercase text-black">
