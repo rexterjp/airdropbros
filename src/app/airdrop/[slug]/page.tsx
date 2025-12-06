@@ -6,6 +6,8 @@ import { notFound, useParams } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { StrategyChecklist } from '@/components/StrategyChecklist';
+import { QuickLinks } from '@/components/QuickLinks';
 
 // This is the actual client component that renders the page.
 function AirdropDetailClient() {
@@ -104,6 +106,7 @@ function AirdropDetailClient() {
           </div>
         </div>
       </div>
+      <QuickLinks />
     </div>
   );
 }
