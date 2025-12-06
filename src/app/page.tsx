@@ -10,6 +10,7 @@ import type { AirdropCategory } from '@/lib/airdrops';
 import { BackedByMarquee } from '@/components/BackedByMarquee';
 import { Founders } from '@/components/Founders';
 import { Pagination } from '@/components/Pagination';
+import { CommunityCallout } from '@/components/CommunityCallout';
 
 const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'RETRO', 'FAUCET'];
 const ITEMS_PER_PAGE = 12;
@@ -64,6 +65,7 @@ export default function Home() {
             />
         )}
         <Founders />
+        <CommunityCallout />
       </main>
       <Stickers />
     </div>
