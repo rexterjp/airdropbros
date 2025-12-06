@@ -2,14 +2,28 @@
 "use client";
 
 import { airdrops } from '@/lib/airdrops';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { StrategyChecklist } from '@/components/StrategyChecklist';
 import { QuickLinks } from '@/components/QuickLinks';
+import { useEffect, useState } from 'react';
 
-export default function AirdropPage({ params }: { params: { slug: string } }) {
-  const airdrop = airdrops.find(a => a.name.toLowerCase().replace(/\s+/g, '-') === params.slug);
+// This is the actual client component that renders the page.
+function AirdropDetailClient() {
+  const params = useParams();
+  const slug = typeof params.slug === 'string' ? params.slug : '';
+  const airdrop = airdrops.find(a => a.name.toLowerCase().replace(/\s+/g, '-') === slug);
+
+  // We need to handle the case where the airdrop is not found on the client side.
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return null; // or a loading spinner
+  }
 
   if (!airdrop) {
     notFound();
@@ -93,4 +107,9 @@ export default function AirdropPage({ params }: { params: { slug: string } }) {
   );
 }
 
-    
+
+// This remains as the default export for the page route.
+// It ensures that the page is treated as a client-side route from the start.
+export default function AirdropPage() {
+  return <AirdropDetailClient />;
+}
