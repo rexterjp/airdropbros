@@ -70,7 +70,12 @@ export function Footer() {
                 </div>
 
                 <div className="mt-8 text-center font-body text-xs">
-                    <p>© 2025 Airdrop Hunter. Built by Degens, for Degens.</p>
+                    <p>
+                        <Link href="/admin" className="opacity-50 hover:opacity-100 transition-opacity">
+                            © 2025 Airdrop Hunter.
+                        </Link>
+                        {' '}Built by Degens, for Degens.
+                    </p>
                 </div>
             </div>
         </footer>
