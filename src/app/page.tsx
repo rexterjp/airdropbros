@@ -39,7 +39,9 @@ export default function Home() {
   }
 
   const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+    }
   }
 
   return (
