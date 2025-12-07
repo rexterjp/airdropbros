@@ -29,31 +29,16 @@ declare global {
 }
 
 export function TelegramThemeProvider({ children }: { children: React.ReactNode }) {
-  const [isTelegram, setIsTelegram] = useState(false);
-
   useEffect(() => {
     // The Telegram Web App object is attached to the window.
     const tg = window.Telegram?.WebApp;
 
     if (tg) {
-      setIsTelegram(true);
-      
-      const applyTheme = () => {
-        const colorScheme = tg.colorScheme;
-        document.documentElement.classList.toggle('dark', colorScheme === 'dark');
-      };
+      // Force light mode by ensuring 'dark' class is not present.
+      document.documentElement.classList.remove('dark');
 
-      // Apply theme immediately
+      // We still call ready() to let Telegram know the app is loaded.
       tg.ready();
-      applyTheme();
-
-      // Listen for theme changes
-      tg.onEvent('themeChanged', applyTheme);
-
-      // Clean up the event listener when the component unmounts
-      return () => {
-        tg.offEvent('themeChanged', applyTheme);
-      };
     }
   }, []);
 
