@@ -18,6 +18,8 @@ function AirdropDetailClient() {
   const [isMounted, setIsMounted] = useState(false);
   useEffect(() => {
     setIsMounted(true);
+    // Scroll to top when component mounts
+    window.scrollTo(0, 0);
   }, []);
 
   if (!isMounted) {
