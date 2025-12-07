@@ -11,11 +11,13 @@ import { BackedByMarquee } from '@/components/BackedByMarquee';
 import { Founders } from '@/components/Founders';
 import { Pagination } from '@/components/Pagination';
 import { CommunityCallout } from '@/components/CommunityCallout';
+import { useRouter } from 'next/navigation';
 
 const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'RETRO', 'FAUCET'];
 const ITEMS_PER_PAGE = 12;
 
 export default function Home() {
+  const router = useRouter();
   const [filter, setFilter] = useState<AirdropCategory | 'ALL'>('ALL');
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -36,11 +38,13 @@ export default function Home() {
   const handleCategoryChange = (category: AirdropCategory | 'ALL') => {
     setFilter(category);
     setCurrentPage(1); // Reset to first page on filter change
+    router.push('/', { scroll: false });
   }
 
   const handlePageChange = (page: number) => {
     if (page >= 1 && page <= totalPages) {
       setCurrentPage(page);
+      router.push('/', { scroll: false });
     }
   }
 
