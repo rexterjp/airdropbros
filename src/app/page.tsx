@@ -40,10 +40,6 @@ export default function Home() {
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
-    const catalog = document.getElementById('catalog');
-    if (catalog) {
-      catalog.scrollIntoView({ behavior: 'smooth' });
-    }
   }
 
   return (
