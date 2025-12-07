@@ -12,9 +12,37 @@ import { Founders } from '@/components/Founders';
 import { Pagination } from '@/components/Pagination';
 import { CommunityCallout } from '@/components/CommunityCallout';
 import { useRouter } from 'next/navigation';
+import { X } from 'lucide-react';
 
 const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'RETRO', 'FAUCET'];
 const ITEMS_PER_PAGE = 12;
+
+const CollabStrip = () => (
+    <div className="bg-black text-white font-body font-bold uppercase border-b-4 border-black py-2 text-sm md:text-base">
+        <div className="flex items-center justify-center animate-marquee-slow whitespace-nowrap">
+            <div className="flex-shrink-0 flex items-center mx-8">
+                <span>Airdrop Hunter</span>
+                <X className="w-5 h-5 mx-4 text-primary" />
+                <span>Catatan Harian Kripto</span>
+            </div>
+            <div className="flex-shrink-0 flex items-center mx-8">
+                <span>Airdrop Hunter</span>
+                <X className="w-5 h-5 mx-4 text-primary" />
+                <span>Catatan Harian Kripto</span>
+            </div>
+            <div className="flex-shrink-0 flex items-center mx-8">
+                <span>Airdrop Hunter</span>
+                <X className="w-5 h-5 mx-4 text-primary" />
+                <span>Catatan Harian Kripto</span>
+            </div>
+            <div className="flex-shrink-0 flex items-center mx-8">
+                <span>Airdrop Hunter</span>
+                <X className="w-5 h-5 mx-4 text-primary" />
+                <span>Catatan Harian Kripto</span>
+            </div>
+        </div>
+    </div>
+);
 
 export default function Home() {
   const router = useRouter();
@@ -50,6 +78,7 @@ export default function Home() {
 
   return (
     <div className="relative overflow-x-hidden bg-background min-h-screen">
+      <CollabStrip />
       <main className="relative z-10 mx-auto max-w-7xl px-4 py-8 md:px-6 lg:px-8">
         <Hero />
         <BackedByMarquee />

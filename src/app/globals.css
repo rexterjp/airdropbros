@@ -100,6 +100,16 @@
   animation: marquee 30s linear infinite;
 }
 
+@keyframes marquee-slow {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee-slow {
+  animation: marquee-slow 40s linear infinite;
+}
+
+
 @keyframes blink {
   50% { opacity: 0.2; }
 }
