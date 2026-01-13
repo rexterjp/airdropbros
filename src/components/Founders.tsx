@@ -71,7 +71,7 @@ const founderData = {
       skill: 'FINDING GEM',
       weakness: 'FOMO',
     },
-    bio: 'Founder of Airdrop Hunter. Dedikasi penuh cari cuan early-stage. Misi: Bawa komunitas JP bareng.',
+    bio: 'Founder of Airdrop Bros ID. Dedikasi penuh cari cuan early-stage. Misi: Bawa komunitas JP bareng.',
     imageKey: 'founderProfile',
 };
 

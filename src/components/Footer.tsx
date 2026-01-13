@@ -33,7 +33,7 @@ export function Footer() {
             <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 border-b-[3px] border-white pb-8">
                     <div>
-                        <h2 className="font-headline text-3xl uppercase text-secondary">Airdrop Hunter</h2>
+                        <h2 className="font-headline text-3xl uppercase text-secondary">Airdrop Bros ID</h2>
                         <p className="mt-4 max-w-xs font-body text-sm">
                             Platform cari cuan jalur airdrop. Jangan lupa sedekah kalau JP.
                         </p>
@@ -72,7 +72,7 @@ export function Footer() {
                 <div className="mt-8 text-center font-body text-xs">
                     <p>
                         <Link href="/admin" className="opacity-50 hover:opacity-100 transition-opacity">
-                            © 2025 Airdrop Hunter.
+                            © 2025 Airdrop Bros ID.
                         </Link>
                         {' '}Built by Degens, for Degens.
                     </p>

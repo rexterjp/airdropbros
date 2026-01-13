@@ -6,7 +6,7 @@ import { Footer } from '@/components/Footer';
 import { TelegramThemeProvider } from '@/components/TelegramThemeProvider';
 
 export const metadata: Metadata = {
-  title: 'Airdrop Zine',
+  title: 'Airdrop Bros ID',
   description: 'A Text-Only Crypto Airdrop Catalog',
 };
 

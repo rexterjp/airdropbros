@@ -51,7 +51,7 @@ export default function SocialRedirectPage({ params }: { params: { slug: string 
       <div className="mt-12">
         <Link href="/" className="group flex items-center gap-2 font-body uppercase text-sm">
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-          Back to Airdrop Hunter
+          Back to Airdrop Bros ID
         </Link>
       </div>
     </div>

@@ -21,22 +21,22 @@ const CollabStrip = () => (
     <div className="bg-black text-white font-body font-bold uppercase border-b-4 border-black py-2 text-sm md:text-base">
         <div className="flex items-center justify-center animate-marquee-slow whitespace-nowrap">
             <div className="flex-shrink-0 flex items-center mx-8">
-                <span>Airdrop Hunter</span>
+                <span>Airdrop Bros ID</span>
                 <X className="w-5 h-5 mx-4 text-primary" />
                 <span>Catatan Harian Kripto</span>
             </div>
             <div className="flex-shrink-0 flex items-center mx-8">
-                <span>Airdrop Hunter</span>
+                <span>Airdrop Bros ID</span>
                 <X className="w-5 h-5 mx-4 text-primary" />
                 <span>Catatan Harian Kripto</span>
             </div>
             <div className="flex-shrink-0 flex items-center mx-8">
-                <span>Airdrop Hunter</span>
+                <span>Airdrop Bros ID</span>
                 <X className="w-5 h-5 mx-4 text-primary" />
                 <span>Catatan Harian Kripto</span>
             </div>
             <div className="flex-shrink-0 flex items-center mx-8">
-                <span>Airdrop Hunter</span>
+                <span>Airdrop Bros ID</span>
                 <X className="w-5 h-5 mx-4 text-primary" />
                 <span>Catatan Harian Kripto</span>
             </div>

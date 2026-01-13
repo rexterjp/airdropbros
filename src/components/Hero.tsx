@@ -14,11 +14,7 @@ export function Hero() {
           <span className="absolute -right-4 -top-2 md:-right-8 md:-top-4 font-headline text-2xl md:text-5xl text-primary">]</span>
         </span>
         <br />
-        <span className="text-stroke">Hunter</span>
-        <br />
-        <span className="relative inline-block">
-          Dao.
-        </span>
+        <span className="text-stroke">Bros ID</span>
       </h1>
       <p className="font-body mt-4 max-w-lg mx-auto text-center">
         Your text-only guide to the chaotic world of crypto airdrops. No photos, just vibes.
