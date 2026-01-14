@@ -5,7 +5,7 @@ import Link from 'next/link';
 export default function SocialRedirectPage({ params }: { params: { slug: string } }) {
   
   const socialDetails: {[key: string]: { name: string, url: string }} = {
-    'telegram': { name: 'Telegram', url: 'https://t.me/candra_huang' },
+    'telegram': { name: 'Telegram', url: 'https://t.me/diskusibarbarianairdrop' },
     'twitter': { name: 'Twitter / X', url: 'https://x.com' },
     'discord': { name: 'Discord', url: 'https://discord.com' },
     'newsletter': { name: 'Newsletter', url: '#' }
