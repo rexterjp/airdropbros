@@ -34,7 +34,7 @@ export function AirdropCard({ airdrop }: { airdrop: Airdrop }) {
 
                 <div className="mt-auto">
                      <div className="flex justify-between items-center font-body text-xs md:text-sm font-bold uppercase border-y-2 border-current py-2">
-                        <span>GARAPAN: {airdrop.category}</span>
+                        <span>PLATFORM: {airdrop.category}</span>
                         <span>COST: {airdrop.cost}</span>
                      </div>
                      <div className="flex justify-between items-center font-body text-xs md:text-sm font-bold uppercase pt-2">
