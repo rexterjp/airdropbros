@@ -92,12 +92,30 @@
 
 
 @keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-100%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
 }
 
-.animate-marquee {
-  animation: marquee 30s linear infinite;
+@keyframes marquee2 {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee, .animate-marquee2 {
+  animation: marquee 60s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee2 {
+    animation-name: marquee2;
 }
 
 @keyframes marquee-slow {
