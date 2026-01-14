@@ -53,7 +53,7 @@ export const airdrops: Airdrop[] = [
     status: 'MASIH EARLY',
     cost: '$0',
     hype: 8,
-    color: 'bg-purple',
+    color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
     raised: '$50M',
     backer: 'Sequoia',
@@ -80,5 +80,6 @@ export const airdrops: Airdrop[] = [
     seasons: [{ title: "CLAIM", strategy: allscaleStrategy }],
   },
 ];
+
 
 
