@@ -1,20 +1,31 @@
 
 "use client";
 
-import { airdrops } from '@/lib/airdrops';
 import { motion } from 'framer-motion';
-import { Star } from 'lucide-react';
 
 const BackerName = ({ name }: { name: string }) => (
-  <div className="flex-shrink-0 px-8 py-4 flex items-center gap-4">
-    <Star className="w-6 h-6 text-black/20" />
+  <div className="flex-shrink-0 px-8 py-4 flex items-center">
     <span className="font-marquee text-4xl md:text-5xl font-bold text-black/20">
       {name}
     </span>
   </div>
 );
 
-const ventureNames = airdrops.map(a => a.backer);
+const ventureNames = [
+    "Paradigm",
+    "a16z",
+    "Polychain",
+    "Sequoia",
+    "Coinbase Ventures",
+    "Pantera",
+    "Dragonfly",
+    "Electric Capital",
+    "Fabric Ventures",
+    "Placeholder",
+    "Bain Capital Crypto",
+    "Galaxy Digital"
+];
+
 
 const marqueeVariants = {
   animate: {
@@ -23,7 +34,7 @@ const marqueeVariants = {
       x: {
         repeat: Infinity,
         repeatType: "loop",
-        duration: 30,
+        duration: 60,
         ease: "linear",
       },
     },
@@ -31,7 +42,7 @@ const marqueeVariants = {
 };
 
 export function BackedByMarquee() {
-  const allNames = [...ventureNames, ...ventureNames, ...ventureNames, ...ventureNames];
+  const allNames = [...ventureNames, ...ventureNames];
 
   return (
     <section className="mt-16 mb-16">
