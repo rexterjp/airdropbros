@@ -38,8 +38,8 @@ export function AirdropCard({ airdrop }: { airdrop: Airdrop }) {
                         <span>COST: {airdrop.cost}</span>
                      </div>
                      <div className="flex justify-between items-center font-body text-xs md:text-sm font-bold uppercase pt-2">
-                        <span>🔥 HYPE:</span>
-                        <span className={`${hypeColor} font-headline text-base md:text-lg`}>{airdrop.hype}/10</span>
+                        <span>RAISED:</span>
+                        <span className={`font-headline text-base md:text-lg ${textColor === 'text-black' ? 'text-primary' : ''}`}>{airdrop.raised}</span>
                      </div>
                     <div className={`w-full mt-4 flex items-center justify-center gap-2 font-headline uppercase text-base md:text-lg border-4 border-black px-4 md:px-6 py-2 md:py-3 transition-all duration-200 ${textColor === 'text-white' ? 'bg-white text-black hover:bg-opacity-80' : 'bg-black text-white hover:bg-opacity-80'}`}>
                         {airdrop.actionText}
