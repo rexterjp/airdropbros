@@ -3,7 +3,7 @@
 
 import { airdrops } from '@/lib/airdrops';
 import { notFound, useParams } from 'next/navigation';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, DollarSign, Users } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState, useMemo } from 'react';
 import { QuickLinks } from '@/components/QuickLinks';
@@ -127,6 +127,26 @@ function AirdropDetailClient() {
                     <p>Check back later for a full guide on how to farm this airdrop.</p>
                 </div>
             )}
+
+            <div className="mt-8 bg-gray-100 border-2 border-black p-4">
+                <h3 className="font-headline text-2xl uppercase text-black mb-4">FUNDING INFO</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-body text-sm">
+                    <div className="flex items-center gap-3">
+                        <DollarSign className="w-8 h-8 text-primary"/>
+                        <div>
+                            <p className="uppercase text-gray-600 font-bold">RAISED</p>
+                            <p className="font-bold text-lg text-black">{airdrop.raised}</p>
+                        </div>
+                    </div>
+                     <div className="flex items-center gap-3">
+                        <Users className="w-8 h-8 text-primary"/>
+                        <div>
+                            <p className="uppercase text-gray-600 font-bold">LEAD BACKER</p>
+                            <p className="font-bold text-lg text-black">{airdrop.backer}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
           </div>
           
           <div className="p-6 md:p-8 border-t-4 border-black">
