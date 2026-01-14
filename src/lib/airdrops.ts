@@ -1,5 +1,5 @@
 
-export type AirdropCategory = 'TESTNET' | 'MAINNET' | 'RETRO' | 'FAUCET' | 'GAMEFI';
+export type AirdropCategory = 'TESTNET' | 'MAINNET' | 'RETRO' | 'FAUCET' | 'GAMEFI' | 'WALLET';
 
 export type Airdrop = {
   name: string;
@@ -85,7 +85,7 @@ export const airdrops: Airdrop[] = [
     name: 'Allscale',
     initial: 'A',
     tier: 'S',
-    category: 'MAINNET',
+    category: 'WALLET',
     status: 'MASIH EARLY',
     cost: '$0-adjust',
     hype: 9,

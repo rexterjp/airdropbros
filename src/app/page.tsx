@@ -16,7 +16,7 @@ import { useRouter } from 'next/navigation';
 import { X } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
-const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'RETRO', 'FAUCET', 'GAMEFI'];
+const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'WALLET', 'RETRO', 'FAUCET', 'GAMEFI'];
 const ITEMS_PER_PAGE = 12;
 
 const CollabStrip = () => {
@@ -101,7 +101,7 @@ export default function Home() {
           
           <Founders />
           
-          <Separator className="my-16" />
+          <Separator className="my-16 md:my-24" />
 
           <CommunityCallout />
         </div>
