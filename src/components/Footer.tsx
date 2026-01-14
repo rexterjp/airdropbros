@@ -1,6 +1,7 @@
 
 import { Input } from './ui/input';
 import Link from 'next/link';
+import { Send, Twitter } from 'lucide-react';
 
 const FooterMarquee = () => {
     const marqueeText = "⚠️ DYOR (DO YOUR OWN RESEARCH) • 🚫 NFA (NOT FINANCIAL ADVICE) • 💎 DIAMOND HANDS ONLY • 🚀 WAGMI •";
@@ -16,14 +17,18 @@ const FooterMarquee = () => {
     );
 };
 
-const FooterButton = ({ children, href }: { children: React.ReactNode, href: string }) => (
-    <Link href={href} className="group relative block w-full">
+const FooterButton = ({ children, href, 'aria-label': ariaLabel }: { children: React.ReactNode, href: string, 'aria-label'?: string }) => (
+    <Link href={href} aria-label={ariaLabel} className="group relative block w-full">
         <span className="absolute inset-0 border-[3px] border-white bg-white transition-transform transform-gpu group-hover:translate-x-1 group-hover:translate-y-1"></span>
-        <span className="relative block border-[3px] border-white bg-black px-6 py-3 font-headline text-lg uppercase text-white transition-colors group-hover:bg-white group-hover:text-black">
+        <span className="relative flex justify-center items-center border-[3px] border-white bg-black px-6 py-3 font-headline text-lg uppercase text-white transition-colors group-hover:bg-white group-hover:text-black">
             {children}
         </span>
     </Link>
 );
+
+const DiscordIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 12a3 3 0 0 0 3-3V8a3 3 0 0 0-6 0v1a3 3 0 0 0 3 3zm8 0a3 3 0 0 0 3-3V8a3 3 0 0 0-6 0v1a3 3 0 0 0 3 3z"/><path d="M8.5 17.5c1.5 1 3.5 1.5 5.5 1.5s4-.5 5.5-1.5"/></svg>
+)
 
 
 export function Footer() {
@@ -40,10 +45,10 @@ export function Footer() {
                     </div>
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-2">
-                        <div className="space-y-4">
-                            <FooterButton href="/social/telegram">Join Telegram</FooterButton>
-                            <FooterButton href="/social/twitter">Follow Twitter X</FooterButton>
-                            <FooterButton href="/social/discord">Discord Server</FooterButton>
+                        <div className="flex items-center gap-4">
+                            <FooterButton href="/social/telegram" aria-label="Join Telegram"><Send className="w-6 h-6" /></FooterButton>
+                            <FooterButton href="/social/twitter" aria-label="Follow Twitter"><Twitter className="w-6 h-6" /></FooterButton>
+                            <FooterButton href="/social/discord" aria-label="Join Discord Server"><DiscordIcon className="w-6 h-6" /></FooterButton>
                         </div>
                         <div className="flex flex-col">
                             <label htmlFor="email" className="font-body text-sm uppercase mb-2">
