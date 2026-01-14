@@ -42,7 +42,7 @@ const FounderCard = ({ founder }: { founder: any }) => {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-6">
-            <a href="#" className="group relative block w-full text-center">
+            <a href="https://www.instagram.com/candra.pramudya.arunita" target="_blank" rel="noopener noreferrer" className="group relative block w-full text-center">
                 <span className="absolute inset-0 border-[3px] border-black bg-black transition-transform transform-gpu group-hover:translate-x-1 group-hover:translate-y-1"></span>
                 <span className="relative flex items-center justify-center gap-2 border-[3px] border-black bg-white px-4 py-2 font-headline text-base uppercase text-black">
                     <Instagram className="w-5 h-5" />
