@@ -97,7 +97,7 @@ export default function Home() {
               />
           )}
 
-          <Separator className="my-16" />
+          <Separator className="my-24" />
           
           <Founders />
           
