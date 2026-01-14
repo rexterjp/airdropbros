@@ -2,23 +2,28 @@
 "use client";
 
 import { airdrops } from '@/lib/airdrops';
-import { notFound, useParams } from 'next/navigation';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { notFound, useParams, useRouter } from 'next/navigation';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { QuickLinks } from '@/components/QuickLinks';
 
-// This is the actual client component that renders the page.
 function AirdropDetailClient() {
   const params = useParams();
+  const router = useRouter();
   const slug = typeof params.slug === 'string' ? params.slug : '';
-  const airdrop = airdrops.find(a => a.name.toLowerCase().replace(/\s+/g, '-') === slug);
 
-  // We need to handle the case where the airdrop is not found on the client side.
+  const { airdrop, currentIndex } = useMemo(() => {
+    const index = airdrops.findIndex(a => a.name.toLowerCase().replace(/\s+/g, '-') === slug);
+    if (index === -1) {
+      return { airdrop: null, currentIndex: -1 };
+    }
+    return { airdrop: airdrops[index], currentIndex: index };
+  }, [slug]);
+
   const [isMounted, setIsMounted] = useState(false);
   useEffect(() => {
     setIsMounted(true);
-    // Scroll to top when component mounts
     window.scrollTo(0, 0);
   }, []);
 
@@ -29,6 +34,18 @@ function AirdropDetailClient() {
   if (!airdrop) {
     notFound();
   }
+
+  const handleNavigation = (direction: 'prev' | 'next') => {
+    let nextIndex;
+    if (direction === 'next') {
+      nextIndex = (currentIndex + 1) % airdrops.length;
+    } else {
+      nextIndex = (currentIndex - 1 + airdrops.length) % airdrops.length;
+    }
+    const nextAirdrop = airdrops[nextIndex];
+    const nextSlug = nextAirdrop.name.toLowerCase().replace(/\s+/g, '-');
+    router.push(`/airdrop/${nextSlug}`);
+  };
 
   const textColor = ['bg-accent-yellow'].includes(airdrop.color) ? 'text-black' : 'text-white';
   
@@ -43,10 +60,15 @@ function AirdropDetailClient() {
          </Link>
       </div>
       
-      {/* Centered Retro Document Card */}
-      <div className="relative z-10 flex flex-col items-center justify-start pt-24">
+      <div className="relative z-10 flex items-center justify-center min-h-[calc(100vh-10rem)] pt-24 md:pt-16">
+        <button 
+            onClick={() => handleNavigation('prev')}
+            className="hidden md:flex items-center justify-center p-3 border-4 border-black bg-white hover:bg-muted transition-colors absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-30"
+        >
+            <ChevronLeft className="w-8 h-8 text-black" />
+        </button>
+
         <div className="bg-white border-4 border-black shadow-[8px_8px_0px_#000] w-full max-w-2xl mx-auto">
-          {/* Header */}
           <div className="relative p-6 md:p-8 border-b-4 border-black">
             <div className="absolute top-4 right-4 z-20 hidden lg:block">
               <QuickLinks direction="vertical" />
@@ -63,7 +85,6 @@ function AirdropDetailClient() {
             </div>
           </div>
           
-          {/* Body */}
           <div className="p-6 md:p-8">
             <h2 className="font-headline text-3xl md:text-4xl uppercase text-black mb-4">📝 Cara Garap</h2>
             
@@ -98,7 +119,6 @@ function AirdropDetailClient() {
             )}
           </div>
           
-          {/* Footer Action */}
           <div className="p-6 md:p-8 border-t-4 border-black">
              <a href="#" className="group relative block w-full text-center">
                 <span className="absolute inset-0 bg-black transition-transform transform-gpu group-hover:-translate-y-1"></span>
@@ -110,16 +130,32 @@ function AirdropDetailClient() {
           </div>
         </div>
 
-        {/* QuickLinks for mobile */}
-        <div className="lg:hidden mt-8 w-full">
-           <QuickLinks direction="horizontal" />
-        </div>
+        <button 
+            onClick={() => handleNavigation('next')}
+            className="hidden md:flex items-center justify-center p-3 border-4 border-black bg-white hover:bg-muted transition-colors absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-30"
+        >
+            <ChevronRight className="w-8 h-8 text-black" />
+        </button>
+
       </div>
+      
+       {/* Mobile navigation */}
+       <div className="md:hidden flex justify-between items-center mt-8">
+            <button onClick={() => handleNavigation('prev')} className="flex items-center justify-center p-3 border-4 border-black bg-white">
+                <ChevronLeft className="w-8 h-8 text-black" />
+            </button>
+             <div className="lg:hidden w-full max-w-xs px-4">
+               <QuickLinks direction="horizontal" />
+            </div>
+            <button onClick={() => handleNavigation('next')} className="flex items-center justify-center p-3 border-4 border-black bg-white">
+                <ChevronRight className="w-8 h-8 text-black" />
+            </button>
+        </div>
+
     </div>
   );
 }
 
-// This remains as the default export for the page route.
 export default function AirdropPage() {
   return <AirdropDetailClient />;
 }
