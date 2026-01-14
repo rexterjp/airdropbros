@@ -131,7 +131,6 @@ function AirdropDetailClient() {
             <div className="mt-8 bg-gray-100 border-2 border-black p-4 text-center">
                 <h3 className="font-headline text-2xl uppercase text-black mb-4">FUNDING INFO</h3>
                 <div className="flex justify-center items-center gap-3">
-                    <DollarSign className="w-8 h-8 text-primary"/>
                     <div>
                         <p className="uppercase text-gray-600 font-bold text-sm">RAISED</p>
                         <p className="font-headline text-4xl text-black -mt-1">{airdrop.raised}</p>
