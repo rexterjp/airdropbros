@@ -62,7 +62,7 @@ function AirdropDetailClient() {
       <div className={`relative min-h-screen p-4 md:p-8 ${airdrop.color}`}>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(0,0,0,0.08)_1px,_transparent_1px)] bg-[length:20px_20px] opacity-50"></div>
       
-        <div className="relative z-10 flex flex-col md:flex-row items-center justify-center min-h-[calc(100vh-10rem)] pt-24 md:pt-16">
+        <div className="relative z-10 flex flex-col items-center justify-center min-h-[calc(100vh-10rem)] pt-24 md:pt-16">
           {airdrop.seasons.length > 1 && (
               <button 
                   onClick={() => handleSeasonNavigation('prev')}
@@ -71,6 +71,18 @@ function AirdropDetailClient() {
                   <ChevronLeft className="w-8 h-8 text-black" />
               </button>
           )}
+
+          {/* Mobile navigation */}
+          {airdrop.seasons.length > 1 && (
+                <div className="md:hidden flex w-full max-w-2xl items-center justify-between mb-4">
+                    <button onClick={() => handleSeasonNavigation('prev')} className="flex items-center justify-center p-3 border-4 border-black bg-white">
+                        <ChevronLeft className="w-8 h-8 text-black" />
+                    </button>
+                    <button onClick={() => handleSeasonNavigation('next')} className="flex items-center justify-center p-3 border-4 border-black bg-white">
+                        <ChevronRight className="w-8 h-8 text-black" />
+                    </button>
+                </div>
+           )}
 
           <div className="bg-white border-4 border-black shadow-[8px_8px_0px_#000] w-full max-w-2xl mx-auto">
             <div className="relative p-6 md:p-8 border-b-4 border-black">
@@ -149,24 +161,15 @@ function AirdropDetailClient() {
                   <ChevronRight className="w-8 h-8 text-black" />
               </button>
           )}
-
         </div>
         
-         {/* Mobile navigation */}
          {airdrop.seasons.length > 1 && (
-              <div className="md:hidden flex flex-col items-center mt-8 space-y-4">
-                   <button onClick={() => handleSeasonNavigation('prev')} className="flex items-center justify-center p-3 border-4 border-black bg-white">
-                      <ChevronLeft className="w-8 h-8 text-black" />
-                  </button>
-                  <div className="lg:hidden w-full max-w-xs px-4">
-                    <QuickLinks direction="horizontal" />
-                  </div>
-                  <button onClick={() => handleSeasonNavigation('next')} className="flex items-center justify-center p-3 border-4 border-black bg-white">
-                      <ChevronRight className="w-8 h-8 text-black" />
-                  </button>
-              </div>
+            <div className="md:hidden mt-8">
+                <div className="lg:hidden w-full max-w-xs mx-auto px-4">
+                  <QuickLinks direction="horizontal" />
+                </div>
+            </div>
          )}
-
       </div>
     </div>
   );
