@@ -3,16 +3,18 @@
 
 import { airdrops } from '@/lib/airdrops';
 import { motion } from 'framer-motion';
+import { Star } from 'lucide-react';
 
-const FundingAmount = ({ amount }: { amount: string }) => (
-  <div className="flex-shrink-0 px-8 py-4">
+const BackerName = ({ name }: { name: string }) => (
+  <div className="flex-shrink-0 px-8 py-4 flex items-center gap-4">
+    <Star className="w-6 h-6 text-black/20" />
     <span className="font-marquee text-4xl md:text-5xl font-bold text-black/20">
-      {amount}
+      {name}
     </span>
   </div>
 );
 
-const fundingAmounts = airdrops.map(a => a.raised);
+const ventureNames = airdrops.map(a => a.backer);
 
 const marqueeVariants = {
   animate: {
@@ -29,12 +31,12 @@ const marqueeVariants = {
 };
 
 export function BackedByMarquee() {
-  const allAmounts = [...fundingAmounts, ...fundingAmounts, ...fundingAmounts, ...fundingAmounts];
+  const allNames = [...ventureNames, ...ventureNames, ...ventureNames, ...ventureNames];
 
   return (
     <section className="mt-16 mb-16">
       <h2 className="font-headline text-3xl md:text-4xl uppercase text-center mb-8">
-        Total Funding
+        Backed By
       </h2>
       <div className="w-full overflow-hidden bg-background py-4">
         <motion.div
@@ -42,8 +44,8 @@ export function BackedByMarquee() {
           variants={marqueeVariants}
           animate="animate"
         >
-          {allAmounts.map((amount, index) => (
-            <FundingAmount key={index} amount={amount} />
+          {allNames.map((name, index) => (
+            <BackerName key={index} name={name} />
           ))}
         </motion.div>
       </div>
