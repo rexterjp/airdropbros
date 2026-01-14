@@ -32,26 +32,26 @@ const marqueeVariants = {
 export function BackedByMarquee() {
   return (
     <section className="my-16">
-      <div className="relative">
-        <div className="font-body text-sm inline-block bg-black text-white px-3 py-1 mb-2 ml-4 md:ml-0">
+      <div className="relative mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+        <div className="font-body text-sm inline-block bg-black text-white px-3 py-1 mb-2">
           [ BACKED BY THE GIANTS ]
         </div>
-        <div className="w-full overflow-hidden border-y-4 border-black bg-muted py-8">
-          <motion.div
-            className="flex gap-20 whitespace-nowrap"
-            variants={marqueeVariants}
-            animate="animate"
-            whileHover={{
-                animationPlayState: 'paused'
-            }}
-          >
-            {[...logos, ...logos].map((logo, index) => (
-              <div key={index} className="flex-shrink-0 font-headline text-3xl text-black uppercase">
-                {logo}
-              </div>
-            ))}
-          </motion.div>
-        </div>
+      </div>
+      <div className="w-full overflow-hidden border-y-4 border-black bg-muted py-8">
+        <motion.div
+          className="flex gap-20 whitespace-nowrap"
+          variants={marqueeVariants}
+          animate="animate"
+          whileHover={{
+              animationPlayState: 'paused'
+          }}
+        >
+          {[...logos, ...logos].map((logo, index) => (
+            <div key={index} className="flex-shrink-0 font-headline text-3xl text-black uppercase">
+              {logo}
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

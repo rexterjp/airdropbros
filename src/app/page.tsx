@@ -87,9 +87,10 @@ export default function Home() {
         </div>
         
         <Marquee />
+        
+        <BackedByMarquee />
 
         <div className="mx-auto max-w-7xl px-4 py-8 md:px-6 lg:px-8">
-          <BackedByMarquee />
           <FilterBar 
             categories={ALL_CATEGORIES}
             activeCategory={filter}
