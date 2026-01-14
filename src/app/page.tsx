@@ -12,7 +12,7 @@ import { Founders } from '@/components/Founders';
 import { Pagination } from '@/components/Pagination';
 import { CommunityCallout } from '@/components/CommunityCallout';
 import { useRouter } from 'next/navigation';
-import { X } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'RETRO', 'FAUCET'];
@@ -32,7 +32,7 @@ const CollabStrip = () => {
                 {marqueeContent.map((token, index) => (
                     <div key={index} className="flex-shrink-0 flex items-center mx-4">
                         <span>{token}</span>
-                        <X className="w-5 h-5 mx-4 text-primary" />
+                        <Star className="w-5 h-5 mx-4 text-primary fill-primary" />
                     </div>
                 ))}
             </div>
