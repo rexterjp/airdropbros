@@ -40,8 +40,10 @@ const nexiraStrategy: StrategyStep[] = [
 ];
 
 const allscaleStrategy: StrategyStep[] = [
-    { title: 'Check Alokasi', description: 'Snapshot sudah dilakukan. Cek alokasi airdrop Anda di situs resmi.', action: { text: 'CHECK ELIGIBILITY', url: '#' } },
-    { title: 'Tunggu Pengumuman Claim', description: 'Pantau terus pengumuman resmi untuk proses klaim token.' },
+    { title: 'Daftar & Verifikasi Email', description: 'Kunjungi situs Allscale, masukkan email Anda, dan selesaikan proses verifikasi.', action: { text: 'DAFTAR DI SINI', url: 'https://dashboard.allscale.io/pay/register?code=Z9UL3bqPSwxdDuBOQMoOi8lMuBF466-F5JljFqMgJ1qRltUpAcczI3Fp0UGLvTCcokrncw==' } },
+    { title: 'Verifikasi Email di Pengaturan', description: 'Masuk ke menu "Setting" dan pastikan email Anda sudah terverifikasi.' },
+    { title: 'Selesaikan Tugas di Reward', description: 'Buka halaman "Reward" dan selesaikan semua tugas yang tersedia untuk mendapatkan Poin AS.' },
+    { title: 'Selesai', description: 'Pantau terus untuk tugas-tugas baru. Semoga JP!' },
 ];
 
 
@@ -70,16 +72,16 @@ export const airdrops: Airdrop[] = [
     name: 'Allscale',
     initial: 'A',
     tier: 'S',
-    category: 'RETRO',
-    status: 'UDAH SNAPSHOT',
-    cost: '$15+',
+    category: 'MAINNET',
+    status: 'MASIH EARLY',
+    cost: '$0',
     hype: 9,
     color: 'bg-accent-green',
-    actionText: 'LIHAT TUTOR',
+    actionText: 'GASSKEUN',
     raised: '$150M',
     backer: 'a16z',
     chain: 'Omnichain',
     scamRisk: 'LOW',
-    seasons: [{ title: "CLAIM", strategy: allscaleStrategy }],
+    seasons: [{ title: "AllScale Wallet Airdrop", strategy: allscaleStrategy }],
   },
 ];
