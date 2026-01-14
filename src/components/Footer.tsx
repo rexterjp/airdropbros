@@ -50,29 +50,6 @@ export function Footer() {
                             <FooterButton href="/social/twitter" aria-label="Follow Twitter"><Twitter className="w-6 h-6" /></FooterButton>
                             <FooterButton href="/social/discord" aria-label="Join Discord Server"><DiscordIcon className="w-6 h-6" /></FooterButton>
                         </div>
-                        <div className="space-y-2">
-                            <label htmlFor="email" className="font-body text-sm uppercase">
-                                Newsletter Terminal:
-                            </label>
-                            <form action="/social/newsletter" className="flex gap-2">
-                                <div className="flex h-12 w-12 items-center justify-center border-[3px] border-white bg-black">
-                                    <Smile className="h-6 w-6 text-white" />
-                                </div>
-                                <Input 
-                                    type="email" 
-                                    id="email"
-                                    name="email"
-                                    placeholder="enter_email_address_here."
-                                    className="h-12 flex-grow bg-black border-[3px] border-white font-body text-white placeholder:text-gray-500 focus:ring-secondary focus:border-secondary"
-                                    required
-                                />
-                                <button type="submit" className="group relative block">
-                                    <span className="relative flex h-12 items-center justify-center border-[3px] border-secondary bg-black px-6 font-headline text-base uppercase text-secondary transition-colors group-hover:bg-secondary group-hover:text-black">
-                                        Subscribe
-                                    </span>
-                                </button>
-                            </form>
-                        </div>
                     </div>
                 </div>
 
