@@ -21,7 +21,6 @@ const ventureNames = [
     "Dragonfly",
     "Electric Capital",
     "Fabric Ventures",
-    "Placeholder",
     "Bain Capital Crypto",
     "Galaxy Digital"
 ];
