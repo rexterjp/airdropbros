@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 
 const LogoContainer = ({ logo }: { logo: { name: string, imageUrl: string } }) => (
-  <div className="flex-shrink-0 w-64 h-16 flex items-center justify-center gap-4 text-black font-bold text-xl font-headline">
+  <div className="flex-shrink-0 w-48 h-16 flex items-center justify-center gap-4 text-black font-bold text-xl font-headline">
     <Image 
       src={logo.imageUrl}
       alt={`${logo.name} logo`}
@@ -31,7 +31,7 @@ const logos = [
 
 const marqueeVariants = {
   animate: {
-    x: [0, -1 * logos.length * (256 + 64)], // w-64 (256px) + gap-16 (64px)
+    x: [0, -1 * logos.length * (192 + 32)], // w-48 (192px) + gap-8 (32px)
     transition: {
       x: {
         repeat: Infinity,
@@ -55,7 +55,7 @@ export function BackedByMarquee() {
       </div>
       <div className="w-full overflow-hidden bg-background py-8">
         <motion.div
-          className="flex gap-16 whitespace-nowrap"
+          className="flex gap-8 whitespace-nowrap"
           variants={marqueeVariants}
           animate="animate"
           whileHover={{
