@@ -47,7 +47,7 @@ export function BackedByMarquee() {
   const allLogos = [...logos, ...logos];
 
   return (
-    <section className="my-16">
+    <section>
        <h2 className="font-headline text-3xl md:text-4xl uppercase text-center mb-8">
         Backed By
       </h2>

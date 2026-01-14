@@ -88,7 +88,9 @@ export default function Home() {
         
         <Marquee />
         
-        <BackedByMarquee />
+        <div className="mt-16">
+          <BackedByMarquee />
+        </div>
 
         <div className="mx-auto max-w-7xl px-4 py-8 md:px-6 lg:px-8">
           <FilterBar 
