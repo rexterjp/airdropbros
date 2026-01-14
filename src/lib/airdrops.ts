@@ -33,9 +33,10 @@ export type StrategyStep = {
 }
 
 const nexiraStrategy: StrategyStep[] = [
-    { title: 'Join Testnet', description: 'Tambahkan RPC Nexira dan minta token faucet.', action: { text: 'REQUEST FAUCET', url: '#' } },
-    { title: 'Gunakan dApps', description: 'Swap dan sediakan likuiditas di DEX utama Nexira.', action: { text: 'BUKA dAPP', url: '#' } },
-    { title: 'Selesaikan Misi Galxe', description: 'Ikuti misi sosial dan on-chain di platform Galxe.', action: { text: 'LIHAT MISI', url: '#' } },
+    { title: 'Hubungkan Akun', description: 'Hubungkan akun Google, X (Twitter), Discord, dan Telegram Anda.', action: { text: 'KUNJUNGI SITUS', url: 'https://www.nexira.ai/airdrops' } },
+    { title: 'Selesaikan Tugas', description: 'Lakukan semua tugas yang tersedia di dasbor airdrop.' },
+    { title: 'Check-in Harian', description: 'Jangan lupa untuk melakukan check-in setiap hari untuk mendapatkan poin tambahan.' },
+    { title: 'Selesai', description: 'Ulangi tugas dan check-in harian secara rutin. Semoga beruntung!' },
 ];
 
 const allscaleStrategy: StrategyStep[] = [
@@ -60,7 +61,7 @@ export const airdrops: Airdrop[] = [
     chain: 'L2 EVM',
     scamRisk: 'LOW',
     seasons: [
-        { title: "PHASE 1", strategy: nexiraStrategy },
+        { title: "New Year’s Airdrop Campaign", strategy: nexiraStrategy },
     ],
   },
   {
@@ -80,6 +81,3 @@ export const airdrops: Airdrop[] = [
     seasons: [{ title: "CLAIM", strategy: allscaleStrategy }],
   },
 ];
-
-
-
