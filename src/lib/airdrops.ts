@@ -62,6 +62,7 @@ export const airdrops: Airdrop[] = [
     scamRisk: 'LOW',
     seasons: [
         { title: "New Year’s Airdrop Campaign", strategy: nexiraStrategy },
+        { title: "Season 2", strategy: [] },
     ],
   },
   {
