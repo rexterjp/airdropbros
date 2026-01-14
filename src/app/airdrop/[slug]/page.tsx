@@ -61,7 +61,7 @@ function AirdropDetailClient() {
          </Link>
       </div>
       
-      <div className="relative z-10 flex items-center justify-center min-h-[calc(100vh-10rem)] pt-24 md:pt-16">
+      <div className="relative z-10 flex flex-col md:flex-row items-center justify-center min-h-[calc(100vh-10rem)] pt-24 md:pt-16">
         {airdrop.seasons.length > 1 && (
             <button 
                 onClick={() => handleSeasonNavigation('prev')}
@@ -153,12 +153,12 @@ function AirdropDetailClient() {
       
        {/* Mobile navigation */}
        {airdrop.seasons.length > 1 && (
-            <div className="md:hidden flex justify-between items-center mt-8">
-                <button onClick={() => handleSeasonNavigation('prev')} className="flex items-center justify-center p-3 border-4 border-black bg-white">
+            <div className="md:hidden flex flex-col items-center mt-8 space-y-4">
+                 <button onClick={() => handleSeasonNavigation('prev')} className="flex items-center justify-center p-3 border-4 border-black bg-white">
                     <ChevronLeft className="w-8 h-8 text-black" />
                 </button>
                 <div className="lg:hidden w-full max-w-xs px-4">
-                <QuickLinks direction="horizontal" />
+                  <QuickLinks direction="horizontal" />
                 </div>
                 <button onClick={() => handleSeasonNavigation('next')} className="flex items-center justify-center p-3 border-4 border-black bg-white">
                     <ChevronRight className="w-8 h-8 text-black" />
