@@ -1,34 +1,42 @@
 "use client";
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 
-const LogoContainer = ({ children }: { children: React.ReactNode }) => (
-  <div className="flex-shrink-0 w-48 h-12 flex items-center justify-center text-black font-bold text-xl font-headline">
-    {children}
+const LogoContainer = ({ logo }: { logo: { name: string, imageUrl: string } }) => (
+  <div className="flex-shrink-0 w-64 h-16 flex items-center justify-center gap-4 text-black font-bold text-xl font-headline">
+    <Image 
+      src={logo.imageUrl}
+      alt={`${logo.name} logo`}
+      width={48}
+      height={48}
+      className="rounded-full object-cover w-12 h-12 border-2 border-black"
+    />
+    <span>{logo.name}</span>
   </div>
 );
 
 const logos = [
-  { name: 'Paradigm' },
-  { name: 'a16z' },
-  { name: 'Sequoia' },
-  { name: 'Pantera' },
-  { name: 'Dragonfly' },
-  { name: 'Coinbase Ventures' },
-  { name: 'Binance Labs' },
-  { name: 'Polychain' },
-  { name: 'Electric Capital' },
-  { name: 'Fabric Ventures' },
+  { name: 'Paradigm', imageUrl: 'https://picsum.photos/seed/paradigm/48/48' },
+  { name: 'a16z', imageUrl: 'https://picsum.photos/seed/a16z/48/48' },
+  { name: 'Sequoia', imageUrl: 'https://picsum.photos/seed/sequoia/48/48' },
+  { name: 'Pantera', imageUrl: 'https://picsum.photos/seed/pantera/48/48' },
+  { name: 'Dragonfly', imageUrl: 'https://picsum.photos/seed/dragonfly/48/48' },
+  { name: 'Coinbase Ventures', imageUrl: 'https://picsum.photos/seed/coinbase/48/48' },
+  { name: 'Binance Labs', imageUrl: 'https://picsum.photos/seed/binance/48/48' },
+  { name: 'Polychain', imageUrl: 'https://picsum.photos/seed/polychain/48/48' },
+  { name: 'Electric Capital', imageUrl: 'https://picsum.photos/seed/electric/48/48' },
+  { name: 'Fabric Ventures', imageUrl: 'https://picsum.photos/seed/fabric/48/48' },
 ];
 
 const marqueeVariants = {
   animate: {
-    x: [0, -1 * logos.length * 208], // 208 is w-48 (192) + gap-4 (16)
+    x: [0, -1 * logos.length * (256 + 64)], // w-64 (256px) + gap-16 (64px)
     transition: {
       x: {
         repeat: Infinity,
         repeatType: "loop",
-        duration: logos.length * 3, // Adjust duration based on number of logos
+        duration: logos.length * 4, // Adjust duration based on number of logos
         ease: "linear",
       },
     },
@@ -55,9 +63,7 @@ export function BackedByMarquee() {
           }}
         >
           {allLogos.map((logo, index) => (
-            <LogoContainer key={index}>
-              {logo.name}
-            </LogoContainer>
+            <LogoContainer key={index} logo={logo} />
           ))}
         </motion.div>
       </div>
