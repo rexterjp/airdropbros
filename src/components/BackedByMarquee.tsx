@@ -4,39 +4,38 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 
 const LogoContainer = ({ logo }: { logo: { name: string, imageUrl: string } }) => (
-  <div className="flex-shrink-0 w-48 h-16 flex items-center justify-center gap-4 text-black font-bold text-xl font-headline">
+  <div className="flex-shrink-0 w-24 h-24 flex items-center justify-center p-2">
     <Image 
       src={logo.imageUrl}
       alt={`${logo.name} logo`}
-      width={48}
-      height={48}
-      className="rounded-full object-cover w-12 h-12 border-2 border-black"
+      width={64}
+      height={64}
+      className="rounded-full object-contain w-16 h-16"
     />
-    <span>{logo.name}</span>
   </div>
 );
 
 const logos = [
-  { name: 'Paradigm', imageUrl: 'https://picsum.photos/seed/paradigm/48/48' },
-  { name: 'a16z', imageUrl: 'https://picsum.photos/seed/a16z/48/48' },
-  { name: 'Sequoia', imageUrl: 'https://picsum.photos/seed/sequoia/48/48' },
-  { name: 'Pantera', imageUrl: 'https://picsum.photos/seed/pantera/48/48' },
-  { name: 'Dragonfly', imageUrl: 'https://picsum.photos/seed/dragonfly/48/48' },
-  { name: 'Coinbase Ventures', imageUrl: 'https://picsum.photos/seed/coinbase/48/48' },
-  { name: 'Binance Labs', imageUrl: 'https://picsum.photos/seed/binance/48/48' },
-  { name: 'Polychain', imageUrl: 'https://picsum.photos/seed/polychain/48/48' },
-  { name: 'Electric Capital', imageUrl: 'https://picsum.photos/seed/electric/48/48' },
-  { name: 'Fabric Ventures', imageUrl: 'https://picsum.photos/seed/fabric/48/48' },
+  { name: 'Paradigm', imageUrl: 'https://picsum.photos/seed/paradigm/64/64' },
+  { name: 'a16z', imageUrl: 'https://picsum.photos/seed/a16z/64/64' },
+  { name: 'Sequoia', imageUrl: 'https://picsum.photos/seed/sequoia/64/64' },
+  { name: 'Pantera', imageUrl: 'https://picsum.photos/seed/pantera/64/64' },
+  { name: 'Dragonfly', imageUrl: 'https://picsum.photos/seed/dragonfly/64/64' },
+  { name: 'Coinbase Ventures', imageUrl: 'https://picsum.photos/seed/coinbase/64/64' },
+  { name: 'Binance Labs', imageUrl: 'https://picsum.photos/seed/binance/64/64' },
+  { name: 'Polychain', imageUrl: 'https://picsum.photos/seed/polychain/64/64' },
+  { name: 'Electric Capital', imageUrl: 'https://picsum.photos/seed/electric/64/64' },
+  { name: 'Fabric Ventures', imageUrl: 'https://picsum.photos/seed/fabric/64/64' },
 ];
 
 const marqueeVariants = {
   animate: {
-    x: [0, -1 * logos.length * (192)], // w-48 (192px)
+    x: [0, -1 * logos.length * (96)], // w-24 (96px)
     transition: {
       x: {
         repeat: Infinity,
         repeatType: "loop",
-        duration: logos.length * 4, // Adjust duration based on number of logos
+        duration: logos.length * 3, // Adjust duration based on number of logos
         ease: "linear",
       },
     },
