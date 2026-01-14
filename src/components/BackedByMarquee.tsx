@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from 'framer-motion';
@@ -37,7 +38,7 @@ export function BackedByMarquee() {
   const allLogos = [...logos, ...logos, ...logos, ...logos, ...logos, ...logos, ...logos, ...logos, ...logos, ...logos];
 
   return (
-    <section>
+    <section className="mt-16 mb-16">
        <h2 className="font-headline text-3xl md:text-4xl uppercase text-center mb-8">
         Backed By
       </h2>
