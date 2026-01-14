@@ -63,6 +63,7 @@ export const airdrops: Airdrop[] = [
     seasons: [
         { title: "New Year’s Airdrop Campaign", strategy: nexiraStrategy },
         { title: "Season 2", strategy: [] },
+        { title: "PRE TGE (10-15 Feb 2026)", strategy: [] },
     ],
   },
   {
