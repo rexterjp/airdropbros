@@ -3,10 +3,10 @@ import Link from 'next/link';
 import { Globe, BookText, Twitter, Send } from 'lucide-react';
 
 const links = [
-    { icon: <Globe />, text: "Website", href: "#" },
-    { icon: <BookText />, text: "Docs", href: "#" },
-    { icon: <Twitter />, text: "Twitter", href: "#" },
-    { icon: <Send />, text: "Discord", href: "#" }
+    { icon: <Globe />, text: "Website", href: "https://allscale.io/" },
+    { icon: <BookText />, text: "Docs", href: "https://docs.allscale.io/" },
+    { icon: <Twitter />, text: "Twitter", href: "https://x.com/allscaleio" },
+    { icon: <Send />, text: "Discord", href: "https://discord.com/invite/allscale" }
 ]
 
 interface QuickLinksProps {
