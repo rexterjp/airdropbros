@@ -1,5 +1,4 @@
 
-import { Marquee } from "./Marquee";
 
 export function Hero() {
   return (
@@ -19,7 +18,6 @@ export function Hero() {
       <p className="font-body mt-4 max-w-lg mx-auto text-center">
         Your text-only guide to the chaotic world of crypto airdrops. No photos, just vibes.
       </p>
-      <Marquee />
     </header>
   );
 }

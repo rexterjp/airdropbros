@@ -13,6 +13,8 @@ import { Pagination } from '@/components/Pagination';
 import { CommunityCallout } from '@/components/CommunityCallout';
 import { useRouter } from 'next/navigation';
 import { X } from 'lucide-react';
+import { Marquee } from '@/components/Marquee';
+import { Separator } from '@/components/ui/separator';
 
 const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'RETRO', 'FAUCET'];
 const ITEMS_PER_PAGE = 12;
@@ -79,24 +81,37 @@ export default function Home() {
   return (
     <div className="relative overflow-x-hidden bg-background min-h-screen">
       <CollabStrip />
-      <main className="relative z-10 mx-auto max-w-7xl px-4 py-8 md:px-6 lg:px-8">
-        <Hero />
-        <BackedByMarquee />
-        <FilterBar 
-          categories={ALL_CATEGORIES}
-          activeCategory={filter}
-          onCategoryChange={handleCategoryChange}
-        />
-        <AirdropGrid airdrops={paginatedAirdrops} />
-        {totalPages > 1 && (
-            <Pagination 
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onPageChange={handlePageChange}
-            />
-        )}
-        <Founders />
-        <CommunityCallout />
+      <main className="relative z-10">
+        <div className="mx-auto max-w-7xl px-4 py-8 md:px-6 lg:px-8">
+          <Hero />
+        </div>
+        
+        <Marquee />
+
+        <div className="mx-auto max-w-7xl px-4 py-8 md:px-6 lg:px-8">
+          <BackedByMarquee />
+          <FilterBar 
+            categories={ALL_CATEGORIES}
+            activeCategory={filter}
+            onCategoryChange={handleCategoryChange}
+          />
+          <AirdropGrid airdrops={paginatedAirdrops} />
+          {totalPages > 1 && (
+              <Pagination 
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={handlePageChange}
+              />
+          )}
+
+          <Separator className="my-16" />
+          
+          <Founders />
+          
+          <Separator className="my-16" />
+
+          <CommunityCallout />
+        </div>
       </main>
       <Stickers />
     </div>
