@@ -44,12 +44,16 @@ export function Footer() {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-2">
-                        <div className="flex items-center gap-4">
-                            <FooterButton href="/social/telegram" aria-label="Join Telegram"><Send className="w-6 h-6" /></FooterButton>
-                            <FooterButton href="/social/twitter" aria-label="Follow Twitter"><Twitter className="w-6 h-6" /></FooterButton>
-                            <FooterButton href="/social/discord" aria-label="Join Discord Server"><DiscordIcon className="w-6 h-6" /></FooterButton>
-                        </div>
+                    <div className="flex items-center justify-start lg:justify-center gap-4">
+                        <FooterButton href="/social/telegram" aria-label="Join Telegram"><Send className="w-6 h-6" /></FooterButton>
+                        <FooterButton href="/social/twitter" aria-label="Follow Twitter"><Twitter className="w-6 h-6" /></FooterButton>
+                        <FooterButton href="/social/discord" aria-label="Join Discord Server"><DiscordIcon className="w-6 h-6" /></FooterButton>
+                    </div>
+                    <div className="text-left lg:text-right">
+                        <h2 className="font-headline text-3xl uppercase text-secondary">Airdrop Barbarianx</h2>
+                         <p className="mt-4 font-body text-sm lg:pl-12">
+                            Komunitas belajar bareng & diskusi seputar airdrop crypto.
+                        </p>
                     </div>
                 </div>
 
