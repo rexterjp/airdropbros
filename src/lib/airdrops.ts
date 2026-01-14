@@ -65,7 +65,7 @@ export const airdrops: Airdrop[] = [
     hype: 8,
     color: 'bg-accent-yellow',
     actionText: 'GASSKEUN',
-    raised: '$50M',
+    raised: 'N/A',
     backer: 'Sequoia',
     chain: 'L2 EVM',
     scamRisk: 'LOW',
