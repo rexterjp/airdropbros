@@ -17,9 +17,6 @@ export function Hero() {
         <br />
         <span className="text-stroke">Bros ID</span>
       </h1>
-      <p className="font-body mt-4 max-w-lg mx-auto text-center">
-        Airdrop di sini sudah difilter untuk meminimalisir risiko scam. Your text-only guide to crypto airdrops.
-      </p>
     </header>
   );
 }
