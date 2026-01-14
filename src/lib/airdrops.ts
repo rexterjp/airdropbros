@@ -15,8 +15,13 @@ export type Airdrop = {
   backer: string;
   chain: string;
   scamRisk: 'LOW' | 'MEDIUM' | 'HIGH';
-  strategy: StrategyStep[];
+  seasons: AirdropSeason[];
 };
+
+export type AirdropSeason = {
+    title: string;
+    strategy: StrategyStep[];
+}
 
 export type StrategyStep = {
   title: string;
@@ -124,7 +129,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Paradigm',
     chain: 'L1 EVM',
     scamRisk: 'LOW',
-    strategy: monadStrategy,
+    seasons: [{ title: "SEASON 1", strategy: monadStrategy }],
   },
   {
     name: 'Berachain',
@@ -140,7 +145,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Polychain',
     chain: 'L1 EVM',
     scamRisk: 'LOW',
-    strategy: berachainStrategy,
+    seasons: [{ title: "SEASON 1", strategy: berachainStrategy }],
   },
   {
     name: 'LayerZero',
@@ -156,7 +161,7 @@ export const airdrops: Airdrop[] = [
     backer: 'a16z',
     chain: 'Omnichain',
     scamRisk: 'LOW',
-    strategy: layerzeroStrategy,
+    seasons: [{ title: "CLAIM", strategy: layerzeroStrategy }],
   },
   {
     name: 'ZkSync',
@@ -172,7 +177,7 @@ export const airdrops: Airdrop[] = [
     backer: 'a16z',
     chain: 'L2 ZK-Rollup',
     scamRisk: 'LOW',
-    strategy: zksyncStrategy,
+    seasons: [{ title: "CLAIM", strategy: zksyncStrategy }],
   },
   {
     name: 'Starknet',
@@ -188,7 +193,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Paradigm',
     chain: 'L2 ZK-Rollup',
     scamRisk: 'LOW',
-    strategy: starknetStrategy,
+    seasons: [{ title: "CLAIM", strategy: starknetStrategy }],
   },
   {
     name: 'EigenLayer',
@@ -204,7 +209,7 @@ export const airdrops: Airdrop[] = [
     backer: 'a16z',
     chain: 'Restaking',
     scamRisk: 'LOW',
-    strategy: eigenlayerStrategy,
+    seasons: [{ title: "SEASON 1", strategy: eigenlayerStrategy }],
   },
     {
     name: 'Scroll',
@@ -220,7 +225,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Polychain',
     chain: 'L2 ZK-Rollup',
     scamRisk: 'LOW',
-    strategy: scrollStrategy,
+    seasons: [{ title: "SEASON 1", strategy: scrollStrategy }],
   },
   {
     name: 'Fuel',
@@ -236,7 +241,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Blockchain Capital',
     chain: 'L2 Optimistic',
     scamRisk: 'LOW',
-    strategy: fuelStrategy,
+    seasons: [{ title: "SEASON 1", strategy: fuelStrategy }],
   },
   {
     name: 'Taiko',
@@ -252,7 +257,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Sequoia',
     chain: 'L2 ZK-Rollup',
     scamRisk: 'LOW',
-    strategy: taikoStrategy,
+    seasons: [{ title: "SEASON 1", strategy: taikoStrategy }],
   },
   {
     name: 'Zora',
@@ -268,7 +273,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Paradigm',
     chain: 'L2 / NFT',
     scamRisk: 'LOW',
-    strategy: zoraStrategy,
+    seasons: [{ title: "SEASON 1", strategy: zoraStrategy }],
   },
   {
     name: 'Blast',
@@ -284,7 +289,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Paradigm',
     chain: 'L2 Optimistic',
     scamRisk: 'MEDIUM',
-    strategy: defaultSnapshotStrategy,
+    seasons: [{ title: "INFO", strategy: defaultSnapshotStrategy }],
   },
   {
     name: 'Wormhole',
@@ -300,7 +305,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Coinbase Ventures',
     chain: 'Bridge',
     scamRisk: 'LOW',
-    strategy: defaultSnapshotStrategy,
+    seasons: [{ title: "INFO", strategy: defaultSnapshotStrategy }],
   },
   {
     name: 'Aptos',
@@ -316,7 +321,7 @@ export const airdrops: Airdrop[] = [
     backer: 'a16z',
     chain: 'L1',
     scamRisk: 'LOW',
-    strategy: defaultSnapshotStrategy,
+    seasons: [{ title: "INFO", strategy: defaultSnapshotStrategy }],
   },
   {
     name: 'Sui',
@@ -332,7 +337,7 @@ export const airdrops: Airdrop[] = [
     backer: 'a16z',
     chain: 'L1',
     scamRisk: 'LOW',
-    strategy: defaultMainnetStrategy,
+    seasons: [{ title: "SEASON 1", strategy: defaultMainnetStrategy }],
   },
   {
     name: 'Aleo',
@@ -348,7 +353,7 @@ export const airdrops: Airdrop[] = [
     backer: 'a16z',
     chain: 'L1 Privacy',
     scamRisk: 'LOW',
-    strategy: defaultTestnetStrategy,
+    seasons: [{ title: "SEASON 1", strategy: defaultTestnetStrategy }],
   },
   {
     name: 'Celestia',
@@ -364,7 +369,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Bain Capital',
     chain: 'Modular',
     scamRisk: 'LOW',
-    strategy: defaultSnapshotStrategy,
+    seasons: [{ title: "INFO", strategy: defaultSnapshotStrategy }],
   },
   {
     name: 'Linea',
@@ -380,7 +385,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Consensys',
     chain: 'L2 ZK-Rollup',
     scamRisk: 'LOW',
-    strategy: defaultMainnetStrategy,
+    seasons: [{ title: "SEASON 1", strategy: defaultMainnetStrategy }],
   },
   {
     name: 'Base',
@@ -396,7 +401,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Coinbase',
     chain: 'L2 Optimistic',
     scamRisk: 'LOW',
-    strategy: defaultMainnetStrategy,
+    seasons: [{ title: "SEASON 1", strategy: defaultMainnetStrategy }],
   },
   {
     name: 'Manta',
@@ -412,7 +417,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Polychain',
     chain: 'L2 ZK-Rollup',
     scamRisk: 'LOW',
-    strategy: defaultSnapshotStrategy,
+    seasons: [{ title: "INFO", strategy: defaultSnapshotStrategy }],
   },
   {
     name: 'Polyhedra',
@@ -428,7 +433,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Binance Labs',
     chain: 'Interop',
     scamRisk: 'LOW',
-    strategy: defaultMainnetStrategy,
+    seasons: [{ title: "SEASON 1", strategy: defaultMainnetStrategy }],
   },
   {
     name: 'Mode',
@@ -444,7 +449,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Optimism',
     chain: 'L2',
     scamRisk: 'LOW',
-    strategy: defaultMainnetStrategy,
+    seasons: [{ title: "SEASON 1", strategy: defaultMainnetStrategy }],
   },
   {
     name: 'Xterio',
@@ -460,7 +465,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Binance Labs',
     chain: 'L2 / Gaming',
     scamRisk: 'MEDIUM',
-    strategy: defaultTestnetStrategy,
+    seasons: [{ title: "SEASON 1", strategy: defaultTestnetStrategy }],
   },
   {
     name: 'Dymension',
@@ -476,7 +481,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Big Brain',
     chain: 'Modular',
     scamRisk: 'LOW',
-    strategy: defaultSnapshotStrategy,
+    seasons: [{ title: "INFO", strategy: defaultSnapshotStrategy }],
   },
   {
     name: 'Frame',
@@ -492,7 +497,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Electric Capital',
     chain: 'L2 / NFT',
     scamRisk: 'LOW',
-    strategy: defaultMainnetStrategy,
+    seasons: [{ title: "SEASON 1", strategy: defaultMainnetStrategy }],
   },
   {
     name: 'Hyperlane',
@@ -508,7 +513,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Variant',
     chain: 'Interop',
     scamRisk: 'LOW',
-    strategy: defaultMainnetStrategy,
+    seasons: [{ title: "SEASON 1", strategy: defaultMainnetStrategy }],
   },
   {
     name: 'Magic Eden',
@@ -524,9 +529,14 @@ export const airdrops: Airdrop[] = [
     backer: 'Paradigm',
     chain: 'Marketplace',
     scamRisk: 'LOW',
-    strategy: [
-        { title: 'Trade NFT', description: 'Lakukan jual beli NFT di platform Magic Eden untuk mengumpulkan Diamond.' },
-        { title: 'Lengkapi Quest', description: 'Selesaikan misi yang ada di platform untuk mendapatkan bonus Diamond.' },
+    seasons: [
+        { 
+            title: "SEASON 1",
+            strategy: [
+                { title: 'Trade NFT', description: 'Lakukan jual beli NFT di platform Magic Eden untuk mengumpulkan Diamond.' },
+                { title: 'Lengkapi Quest', description: 'Selesaikan misi yang ada di platform untuk mendapatkan bonus Diamond.' },
+            ]
+        }
     ],
   },
   {
@@ -543,7 +553,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Placeholder',
     chain: 'Marketplace',
     scamRisk: 'LOW',
-    strategy: defaultSnapshotStrategy,
+    seasons: [{ title: "INFO", strategy: defaultSnapshotStrategy }],
   },
   {
     name: 'Parcl',
@@ -559,7 +569,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Coinbase Ventures',
     chain: 'DeFi / RWA',
     scamRisk: 'LOW',
-    strategy: defaultSnapshotStrategy,
+    seasons: [{ title: "INFO", strategy: defaultSnapshotStrategy }],
   },
   {
     name: 'Kamino',
@@ -575,7 +585,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Solana',
     chain: 'DeFi',
     scamRisk: 'LOW',
-    strategy: defaultSnapshotStrategy,
+    seasons: [{ title: "INFO", strategy: defaultSnapshotStrategy }],
   },
   {
     name: 'Drift',
@@ -591,7 +601,7 @@ export const airdrops: Airdrop[] = [
     backer: 'a16z',
     chain: 'DeFi / Perp',
     scamRisk: 'LOW',
-    strategy: defaultSnapshotStrategy,
+    seasons: [{ title: "INFO", strategy: defaultSnapshotStrategy }],
   },
   {
     name: 'MarginFi',
@@ -607,10 +617,15 @@ export const airdrops: Airdrop[] = [
     backer: 'Pantera',
     chain: 'DeFi',
     scamRisk: 'LOW',
-    strategy: [
-        { title: 'Lending', description: 'Supply aset Anda (misal: SOL, USDC) untuk mendapatkan poin.' },
-        { title: 'Borrowing', description: 'Pinjam aset lain dengan jaminan aset yang Anda supply.' },
-        { title: 'Staking', description: 'Stake LST (seperti mSOL) untuk poin tambahan.' },
+    seasons: [
+        {
+            title: "SEASON 1",
+            strategy: [
+                { title: 'Lending', description: 'Supply aset Anda (misal: SOL, USDC) untuk mendapatkan poin.' },
+                { title: 'Borrowing', description: 'Pinjam aset lain dengan jaminan aset yang Anda supply.' },
+                { title: 'Staking', description: 'Stake LST (seperti mSOL) untuk poin tambahan.' },
+            ]
+        }
     ],
   },
   {
@@ -627,9 +642,14 @@ export const airdrops: Airdrop[] = [
     backer: 'Jump Capital',
     chain: 'DeFi / Perp',
     scamRisk: 'LOW',
-    strategy: [
-        { title: 'Buka Posisi Trade', description: 'Lakukan trading perpetual di Zeta Markets untuk mendapatkan Z-Score.' },
-        { title: 'Volume Trading', description: 'Semakin besar volume trading, semakin besar Z-Score yang didapat.' },
+    seasons: [
+        {
+            title: "SEASON 1",
+            strategy: [
+                { title: 'Buka Posisi Trade', description: 'Lakukan trading perpetual di Zeta Markets untuk mendapatkan Z-Score.' },
+                { title: 'Volume Trading', description: 'Semakin besar volume trading, semakin besar Z-Score yang didapat.' },
+            ]
+        }
     ],
   },
   {
@@ -646,7 +666,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Starknet',
     chain: 'DeFi',
     scamRisk: 'LOW',
-    strategy: defaultMainnetStrategy,
+    seasons: [{ title: "SEASON 1", strategy: defaultMainnetStrategy }],
   },
   {
     name: 'Ambient',
@@ -662,7 +682,7 @@ export const airdrops: Airdrop[] = [
     backer: 'BlockTower',
     chain: 'DeFi / DEX',
     scamRisk: 'LOW',
-    strategy: defaultMainnetStrategy,
+    seasons: [{ title: "SEASON 1", strategy: defaultMainnetStrategy }],
   },
   {
     name: 'Shardeum',
@@ -678,7 +698,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Jane Street',
     chain: 'L1 EVM',
     scamRisk: 'LOW',
-    strategy: defaultTestnetStrategy,
+    seasons: [{ title: "SEASON 1", strategy: defaultTestnetStrategy }],
   },
   {
     name: 'Babylon',
@@ -694,7 +714,7 @@ export const airdrops: Airdrop[] = [
     backer: 'Binance Labs',
     chain: 'BTC Staking',
     scamRisk: 'LOW',
-    strategy: defaultTestnetStrategy,
+    seasons: [{ title: "SEASON 1", strategy: defaultTestnetStrategy }],
   },
   {
     name: 'Friend Tech',
@@ -710,8 +730,6 @@ export const airdrops: Airdrop[] = [
     backer: 'Paradigm',
     chain: 'SocialFi',
     scamRisk: 'HIGH',
-    strategy: defaultSnapshotStrategy,
+    seasons: [{ title: "INFO", strategy: defaultSnapshotStrategy }],
   },
 ];
-
-    

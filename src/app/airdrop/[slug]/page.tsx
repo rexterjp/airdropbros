@@ -12,6 +12,8 @@ function AirdropDetailClient() {
   const params = useParams();
   const router = useRouter();
   const slug = typeof params.slug === 'string' ? params.slug : '';
+  
+  const [currentSeasonIndex, setCurrentSeasonIndex] = useState(0);
 
   const { airdrop, currentIndex } = useMemo(() => {
     const index = airdrops.findIndex(a => a.name.toLowerCase().replace(/\s+/g, '-') === slug);
@@ -20,11 +22,15 @@ function AirdropDetailClient() {
     }
     return { airdrop: airdrops[index], currentIndex: index };
   }, [slug]);
+  
+  useEffect(() => {
+    setCurrentSeasonIndex(0);
+    window.scrollTo(0, 0);
+  }, [slug]);
 
   const [isMounted, setIsMounted] = useState(false);
   useEffect(() => {
     setIsMounted(true);
-    window.scrollTo(0, 0);
   }, []);
 
   if (!isMounted) {
@@ -34,17 +40,15 @@ function AirdropDetailClient() {
   if (!airdrop) {
     notFound();
   }
+  
+  const currentSeason = airdrop.seasons[currentSeasonIndex];
 
-  const handleNavigation = (direction: 'prev' | 'next') => {
-    let nextIndex;
+  const handleSeasonNavigation = (direction: 'prev' | 'next') => {
     if (direction === 'next') {
-      nextIndex = (currentIndex + 1) % airdrops.length;
+      setCurrentSeasonIndex((prevIndex) => (prevIndex + 1) % airdrop.seasons.length);
     } else {
-      nextIndex = (currentIndex - 1 + airdrops.length) % airdrops.length;
+      setCurrentSeasonIndex((prevIndex) => (prevIndex - 1 + airdrop.seasons.length) % airdrop.seasons.length);
     }
-    const nextAirdrop = airdrops[nextIndex];
-    const nextSlug = nextAirdrop.name.toLowerCase().replace(/\s+/g, '-');
-    router.push(`/airdrop/${nextSlug}`);
   };
 
   const textColor = ['bg-accent-yellow'].includes(airdrop.color) ? 'text-black' : 'text-white';
@@ -61,12 +65,14 @@ function AirdropDetailClient() {
       </div>
       
       <div className="relative z-10 flex items-center justify-center min-h-[calc(100vh-10rem)] pt-24 md:pt-16">
-        <button 
-            onClick={() => handleNavigation('prev')}
-            className="hidden md:flex items-center justify-center p-3 border-4 border-black bg-white hover:bg-muted transition-colors absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-30"
-        >
-            <ChevronLeft className="w-8 h-8 text-black" />
-        </button>
+        {airdrop.seasons.length > 1 && (
+            <button 
+                onClick={() => handleSeasonNavigation('prev')}
+                className="hidden md:flex items-center justify-center p-3 border-4 border-black bg-white hover:bg-muted transition-colors absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-30"
+            >
+                <ChevronLeft className="w-8 h-8 text-black" />
+            </button>
+        )}
 
         <div className="bg-white border-4 border-black shadow-[8px_8px_0px_#000] w-full max-w-2xl mx-auto">
           <div className="relative p-6 md:p-8 border-b-4 border-black">
@@ -86,15 +92,22 @@ function AirdropDetailClient() {
           </div>
           
           <div className="p-6 md:p-8">
-            <h2 className="font-headline text-3xl md:text-4xl uppercase text-black mb-4">📝 Cara Garap</h2>
+            <div className="flex justify-between items-center mb-4">
+                <h2 className="font-headline text-3xl md:text-4xl uppercase text-black">📝 Cara Garap</h2>
+                {airdrop.seasons.length > 1 && (
+                    <div className="font-headline text-xl bg-black text-white px-3 py-1">
+                        {currentSeason.title}
+                    </div>
+                )}
+            </div>
             
             <p className="font-body text-base leading-relaxed mb-8">
               Ikuti langkah-langkah di bawah ini untuk berpartisipasi dalam airdrop {airdrop.name}. DYOR & NFA.
             </p>
 
-            {airdrop.strategy.length > 0 ? (
+            {currentSeason.strategy.length > 0 ? (
                  <ol className="list-none space-y-4 font-body">
-                    {airdrop.strategy.map((step, index) => (
+                    {currentSeason.strategy.map((step, index) => (
                         <li key={index} className="flex items-start gap-4 border-b-2 border-dashed border-black/20 pb-4">
                             <span className="flex-shrink-0 flex items-center justify-center w-8 h-8 bg-black text-white font-headline text-lg mt-1">
                                 {index + 1}
@@ -130,27 +143,31 @@ function AirdropDetailClient() {
           </div>
         </div>
 
-        <button 
-            onClick={() => handleNavigation('next')}
-            className="hidden md:flex items-center justify-center p-3 border-4 border-black bg-white hover:bg-muted transition-colors absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-30"
-        >
-            <ChevronRight className="w-8 h-8 text-black" />
-        </button>
+        {airdrop.seasons.length > 1 && (
+            <button 
+                onClick={() => handleSeasonNavigation('next')}
+                className="hidden md:flex items-center justify-center p-3 border-4 border-black bg-white hover:bg-muted transition-colors absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-30"
+            >
+                <ChevronRight className="w-8 h-8 text-black" />
+            </button>
+        )}
 
       </div>
       
        {/* Mobile navigation */}
-       <div className="md:hidden flex justify-between items-center mt-8">
-            <button onClick={() => handleNavigation('prev')} className="flex items-center justify-center p-3 border-4 border-black bg-white">
-                <ChevronLeft className="w-8 h-8 text-black" />
-            </button>
-             <div className="lg:hidden w-full max-w-xs px-4">
-               <QuickLinks direction="horizontal" />
+       {airdrop.seasons.length > 1 && (
+            <div className="md:hidden flex justify-between items-center mt-8">
+                <button onClick={() => handleSeasonNavigation('prev')} className="flex items-center justify-center p-3 border-4 border-black bg-white">
+                    <ChevronLeft className="w-8 h-8 text-black" />
+                </button>
+                <div className="lg:hidden w-full max-w-xs px-4">
+                <QuickLinks direction="horizontal" />
+                </div>
+                <button onClick={() => handleSeasonNavigation('next')} className="flex items-center justify-center p-3 border-4 border-black bg-white">
+                    <ChevronRight className="w-8 h-8 text-black" />
+                </button>
             </div>
-            <button onClick={() => handleNavigation('next')} className="flex items-center justify-center p-3 border-4 border-black bg-white">
-                <ChevronRight className="w-8 h-8 text-black" />
-            </button>
-        </div>
+       )}
 
     </div>
   );
