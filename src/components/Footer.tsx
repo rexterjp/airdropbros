@@ -1,7 +1,7 @@
 
 import { Input } from './ui/input';
 import Link from 'next/link';
-import { Send, Twitter } from 'lucide-react';
+import { Send, Twitter, Smile } from 'lucide-react';
 
 const FooterMarquee = () => {
     const marqueeText = "⚠️ DYOR (DO YOUR OWN RESEARCH) • 🚫 NFA (NOT FINANCIAL ADVICE) • 💎 DIAMOND HANDS ONLY • 🚀 WAGMI •";
@@ -50,22 +50,24 @@ export function Footer() {
                             <FooterButton href="/social/twitter" aria-label="Follow Twitter"><Twitter className="w-6 h-6" /></FooterButton>
                             <FooterButton href="/social/discord" aria-label="Join Discord Server"><DiscordIcon className="w-6 h-6" /></FooterButton>
                         </div>
-                        <div className="flex flex-col">
-                            <label htmlFor="email" className="font-body text-sm uppercase mb-2">
+                        <div className="space-y-2">
+                            <label htmlFor="email" className="font-body text-sm uppercase">
                                 Newsletter Terminal:
                             </label>
-                            <form action="/social/newsletter" className="flex flex-col sm:flex-row gap-4">
+                            <form action="/social/newsletter" className="flex gap-2">
+                                <div className="flex h-12 w-12 items-center justify-center border-[3px] border-white bg-black">
+                                    <Smile className="h-6 w-6 text-white" />
+                                </div>
                                 <Input 
                                     type="email" 
                                     id="email"
                                     name="email"
-                                    placeholder="enter_email_address_here..."
-                                    className="bg-black border-[3px] border-white font-body text-white placeholder:text-gray-500 focus:ring-secondary focus:border-secondary flex-grow"
+                                    placeholder="enter_email_address_here."
+                                    className="h-12 flex-grow bg-black border-[3px] border-white font-body text-white placeholder:text-gray-500 focus:ring-secondary focus:border-secondary"
                                     required
                                 />
                                 <button type="submit" className="group relative block">
-                                    <span className="absolute inset-0 border-[3px] border-secondary bg-secondary transition-transform transform-gpu group-hover:translate-x-1 group-hover:translate-y-1"></span>
-                                    <span className="relative block border-[3px] border-secondary bg-black px-6 py-2.5 font-headline text-base uppercase text-secondary transition-colors group-hover:bg-secondary group-hover:text-black">
+                                    <span className="relative flex h-12 items-center justify-center border-[3px] border-secondary bg-black px-6 font-headline text-base uppercase text-secondary transition-colors group-hover:bg-secondary group-hover:text-black">
                                         Subscribe
                                     </span>
                                 </button>
