@@ -5,7 +5,7 @@ export function Hero() {
   return (
     <header className="relative text-center py-16 md:py-24 overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground/5 font-headline text-[40vw] md:text-[30vw] lg:text-[25vw] leading-none pointer-events-none">
-        *
+        <X className="inline-block" />
       </div>
       <h1 className="font-headline text-[12vw] md:text-[10vw] lg:text-[8vw] leading-[0.85] uppercase text-center break-words relative z-10">
         <span className="relative inline-block">
