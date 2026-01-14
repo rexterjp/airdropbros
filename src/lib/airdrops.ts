@@ -16,6 +16,13 @@ export type Airdrop = {
   chain: string;
   scamRisk: 'LOW' | 'MEDIUM' | 'HIGH';
   seasons: AirdropSeason[];
+  socials: {
+    website: string;
+    docs?: string;
+    twitter: string;
+    discord: string;
+    telegram?: string;
+  };
 };
 
 export type AirdropSeason = {
@@ -67,6 +74,12 @@ export const airdrops: Airdrop[] = [
         { title: "Season 2", strategy: [] },
         { title: "PRE TGE (10-15 Feb 2026)", strategy: [] },
     ],
+    socials: {
+        website: 'https://www.nexira.ai/',
+        twitter: 'https://x.com/NexiraDAEP',
+        discord: 'https://discord.com/invite/nexiradaep',
+        telegram: 'https://t.me/NexiraOfficial'
+    }
   },
   {
     name: 'Allscale',
@@ -83,6 +96,11 @@ export const airdrops: Airdrop[] = [
     chain: 'Omnichain',
     scamRisk: 'LOW',
     seasons: [{ title: "AllScale Wallet Airdrop", strategy: allscaleStrategy }],
+    socials: {
+        website: 'https://allscale.io/',
+        docs: 'https://docs.allscale.io/',
+        twitter: 'https://x.com/allscaleio',
+        discord: 'https://discord.com/invite/allscale'
+    }
   },
 ];
-

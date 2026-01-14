@@ -60,7 +60,7 @@ function AirdropDetailClient() {
       </div>
 
       <div className="absolute top-4 right-4 z-20 md:hidden">
-          <QuickLinks direction="horizontal-mobile" />
+          <QuickLinks direction="horizontal-mobile" socials={airdrop.socials} />
       </div>
 
 
@@ -92,7 +92,7 @@ function AirdropDetailClient() {
           <div className="bg-white border-4 border-black shadow-[8px_8px_0px_#000] w-full max-w-2xl mx-auto mb-16">
             <div className="relative p-6 md:p-8 border-b-4 border-black">
               <div className="absolute top-4 right-4 z-20 hidden lg:block">
-                <QuickLinks direction="vertical" />
+                <QuickLinks direction="vertical" socials={airdrop.socials} />
               </div>
               <h1 className="font-headline text-5xl md:text-7xl uppercase text-black">
                 {airdrop.name}
@@ -148,7 +148,7 @@ function AirdropDetailClient() {
             </div>
             
             <div className="p-6 md:p-8 border-t-4 border-black">
-               <a href="#" className="group relative block w-full text-center">
+               <a href={airdrop.socials.website} target="_blank" rel="noopener noreferrer" className="group relative block w-full text-center">
                   <span className="absolute inset-0 bg-black transition-transform transform-gpu group-hover:-translate-y-1"></span>
                   <span className="relative flex items-center justify-center gap-2 border-[3px] border-black bg-white px-4 py-3 font-headline text-lg uppercase text-black transition-transform transform-gpu group-hover:-translate-y-1.5">
                       LINK GARAPAN (OFFICIAL)

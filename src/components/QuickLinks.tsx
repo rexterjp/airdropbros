@@ -1,19 +1,22 @@
 
 import Link from 'next/link';
 import { Globe, BookText, Twitter, Send } from 'lucide-react';
-
-const links = [
-    { icon: <Globe />, text: "Website", href: "https://allscale.io/" },
-    { icon: <BookText />, text: "Docs", href: "https://docs.allscale.io/" },
-    { icon: <Twitter />, text: "Twitter", href: "https://x.com/allscaleio" },
-    { icon: <Send />, text: "Discord", href: "https://discord.com/invite/allscale" }
-]
+import type { Airdrop } from '@/lib/airdrops';
 
 interface QuickLinksProps {
     direction?: 'horizontal' | 'vertical' | 'horizontal-mobile';
+    socials: Airdrop['socials'];
 }
 
-export function QuickLinks({ direction = 'horizontal' }: QuickLinksProps) {
+export function QuickLinks({ direction = 'horizontal', socials }: QuickLinksProps) {
+    const links = [
+        { icon: <Globe />, text: "Website", href: socials.website },
+        ...(socials.docs ? [{ icon: <BookText />, text: "Docs", href: socials.docs }] : []),
+        { icon: <Twitter />, text: "Twitter", href: socials.twitter },
+        { icon: <Send />, text: "Discord", href: socials.discord },
+        ...(socials.telegram ? [{ icon: <Send />, text: "Telegram", href: socials.telegram }] : []),
+    ];
+
     const containerClasses = {
         horizontal: "flex flex-wrap justify-center items-center gap-2 bg-background p-2 border-4 border-black shadow-hard rounded-md",
         vertical: "flex flex-col items-stretch justify-center gap-2",
