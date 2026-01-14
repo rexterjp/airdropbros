@@ -53,7 +53,7 @@ export function BackedByMarquee() {
           [ BACKED BY THE GIANTS ]
         </div>
       </div>
-      <div className="w-full overflow-hidden border-y-4 border-black bg-background py-8">
+      <div className="w-full overflow-hidden bg-background py-8">
         <motion.div
           className="flex gap-16 whitespace-nowrap"
           variants={marqueeVariants}
