@@ -18,7 +18,7 @@ export function Hero() {
         <div className="flex justify-center items-center gap-4">
             <span className="w-16 h-1 bg-primary"></span>
             <h2 className="font-headline text-2xl md:text-4xl uppercase text-black">
-                X Airdrop Barbarian
+                Airdrop Barbarian
             </h2>
             <span className="w-16 h-1 bg-primary"></span>
         </div>
