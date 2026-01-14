@@ -1,5 +1,7 @@
 
 
+import { X } from "lucide-react";
+
 export function Hero() {
   return (
     <header className="relative text-center py-16 md:py-24 overflow-hidden">
@@ -15,6 +17,11 @@ export function Hero() {
         <br />
         <span className="text-stroke">Bros ID</span>
       </h1>
+      <div className="relative z-10 mt-4 font-headline text-lg md:text-2xl uppercase tracking-widest">
+        <span>Airdrop Bros ID</span>
+        <span className="mx-2 text-primary">⚔️</span>
+        <span>Airdrop Barbarian</span>
+      </div>
       <p className="font-body mt-4 max-w-lg mx-auto text-center">
         Your text-only guide to the chaotic world of crypto airdrops. No photos, just vibes.
       </p>
