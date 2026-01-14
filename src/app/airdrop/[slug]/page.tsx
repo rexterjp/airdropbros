@@ -128,22 +128,13 @@ function AirdropDetailClient() {
                 </div>
             )}
 
-            <div className="mt-8 bg-gray-100 border-2 border-black p-4">
+            <div className="mt-8 bg-gray-100 border-2 border-black p-4 text-center">
                 <h3 className="font-headline text-2xl uppercase text-black mb-4">FUNDING INFO</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-body text-sm">
-                    <div className="flex items-center gap-3">
-                        <DollarSign className="w-8 h-8 text-primary"/>
-                        <div>
-                            <p className="uppercase text-gray-600 font-bold">RAISED</p>
-                            <p className="font-bold text-lg text-black">{airdrop.raised}</p>
-                        </div>
-                    </div>
-                     <div className="flex items-center gap-3">
-                        <Users className="w-8 h-8 text-primary"/>
-                        <div>
-                            <p className="uppercase text-gray-600 font-bold">LEAD BACKER</p>
-                            <p className="font-bold text-lg text-black">{airdrop.backer}</p>
-                        </div>
+                <div className="flex justify-center items-center gap-3">
+                    <DollarSign className="w-8 h-8 text-primary"/>
+                    <div>
+                        <p className="uppercase text-gray-600 font-bold text-sm">RAISED</p>
+                        <p className="font-headline text-4xl text-black -mt-1">{airdrop.raised}</p>
                     </div>
                 </div>
             </div>
