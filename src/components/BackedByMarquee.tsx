@@ -10,22 +10,13 @@ const LogoContainer = ({ logo }: { logo: { name: string, imageUrl: string } }) =
       alt={`${logo.name} logo`}
       width={64}
       height={64}
-      className="rounded-full object-contain w-16 h-16"
+      className="object-contain w-16 h-16"
     />
   </div>
 );
 
 const logos = [
-  { name: 'Paradigm', imageUrl: 'https://picsum.photos/seed/paradigm/64/64' },
-  { name: 'a16z', imageUrl: 'https://picsum.photos/seed/a16z/64/64' },
-  { name: 'Sequoia', imageUrl: 'https://picsum.photos/seed/sequoia/64/64' },
-  { name: 'Pantera', imageUrl: 'https://picsum.photos/seed/pantera/64/64' },
-  { name: 'Dragonfly', imageUrl: 'https://picsum.photos/seed/dragonfly/64/64' },
-  { name: 'Coinbase Ventures', imageUrl: 'https://picsum.photos/seed/coinbase/64/64' },
-  { name: 'Binance Labs', imageUrl: 'https://picsum.photos/seed/binance/64/64' },
-  { name: 'Polychain', imageUrl: 'https://picsum.photos/seed/polychain/64/64' },
-  { name: 'Electric Capital', imageUrl: 'https://picsum.photos/seed/electric/64/64' },
-  { name: 'Fabric Ventures', imageUrl: 'https://picsum.photos/seed/fabric/64/64' },
+  { name: 'Paradigm', imageUrl: 'https://i.ibb.co/7N8KbMP/images-4-1-1.png' },
 ];
 
 const marqueeVariants = {
@@ -43,7 +34,7 @@ const marqueeVariants = {
 };
 
 export function BackedByMarquee() {
-  const allLogos = [...logos, ...logos];
+  const allLogos = [...logos, ...logos, ...logos, ...logos, ...logos, ...logos, ...logos, ...logos, ...logos, ...logos];
 
   return (
     <section>
