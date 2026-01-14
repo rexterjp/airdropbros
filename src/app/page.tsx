@@ -13,7 +13,6 @@ import { Pagination } from '@/components/Pagination';
 import { CommunityCallout } from '@/components/CommunityCallout';
 import { useRouter } from 'next/navigation';
 import { X } from 'lucide-react';
-import { Marquee } from '@/components/Marquee';
 import { Separator } from '@/components/ui/separator';
 
 const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'RETRO', 'FAUCET'];
@@ -85,8 +84,6 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 py-8 md:px-6 lg:px-8">
           <Hero />
         </div>
-        
-        <Marquee />
         
         <div className="mt-16 mb-16">
           <BackedByMarquee />
