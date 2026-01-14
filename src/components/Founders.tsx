@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import { Copy, Instagram, Star, Twitter } from 'lucide-react';
+import { Copy, Instagram, Star, Twitter, Send } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 const FounderCard = ({ founder }: { founder: any }) => {
@@ -49,13 +49,13 @@ const FounderCard = ({ founder }: { founder: any }) => {
                     Follow IG
                 </span>
             </a>
-             <button className="group relative block w-full text-center">
+             <a href="https://t.me/candra_huang" target="_blank" rel="noopener noreferrer" className="group relative block w-full text-center">
                 <span className="absolute inset-0 border-[3px] border-black bg-black transition-transform transform-gpu group-hover:translate-x-1 group-hover:translate-y-1"></span>
                 <span className="relative flex items-center justify-center gap-2 border-[3px] border-black bg-white px-4 py-2 font-headline text-base uppercase text-black">
-                    <Copy className="w-5 h-5" />
-                    Copy Wallet
+                    <Send className="w-5 h-5" />
+                    Contact Me
                 </span>
-            </button>
+            </a>
           </div>
         </div>
       </div>
