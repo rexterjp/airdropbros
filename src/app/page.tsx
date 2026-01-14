@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -23,7 +24,7 @@ const CollabStrip = () => {
     const marqueeContent = Array(20).fill(null);
 
     return (
-        <div className="bg-primary text-primary-foreground font-body font-bold uppercase border-b-4 border-black py-2 text-sm md:text-base">
+        <div className="bg-black text-white font-body font-bold uppercase border-b-4 border-black py-2 text-sm md:text-base">
             <div className="flex items-center justify-center animate-marquee-slow whitespace-nowrap">
                 {marqueeContent.map((_, index) => (
                     <div key={index} className="flex-shrink-0 flex items-center mx-4">
