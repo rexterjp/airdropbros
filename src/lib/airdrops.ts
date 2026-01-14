@@ -1,5 +1,5 @@
 
-export type AirdropCategory = 'TESTNET' | 'MAINNET' | 'RETRO' | 'FAUCET';
+export type AirdropCategory = 'TESTNET' | 'MAINNET' | 'RETRO' | 'FAUCET' | 'GAMEFI';
 
 export type Airdrop = {
   name: string;
@@ -50,7 +50,7 @@ export const airdrops: Airdrop[] = [
     name: 'Nexira',
     initial: 'N',
     tier: 'A',
-    category: 'TESTNET',
+    category: 'GAMEFI',
     status: 'MASIH EARLY',
     cost: '$0',
     hype: 8,
