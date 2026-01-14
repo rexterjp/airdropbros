@@ -2,7 +2,7 @@
 "use client";
 
 import { airdrops } from '@/lib/airdrops';
-import { notFound, useParams, useRouter } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState, useMemo } from 'react';
@@ -10,17 +10,16 @@ import { QuickLinks } from '@/components/QuickLinks';
 
 function AirdropDetailClient() {
   const params = useParams();
-  const router = useRouter();
   const slug = typeof params.slug === 'string' ? params.slug : '';
   
   const [currentSeasonIndex, setCurrentSeasonIndex] = useState(0);
 
-  const { airdrop, currentIndex } = useMemo(() => {
+  const { airdrop } = useMemo(() => {
     const index = airdrops.findIndex(a => a.name.toLowerCase().replace(/\s+/g, '-') === slug);
     if (index === -1) {
-      return { airdrop: null, currentIndex: -1 };
+      return { airdrop: null };
     }
-    return { airdrop: airdrops[index], currentIndex: index };
+    return { airdrop: airdrops[index] };
   }, [slug]);
   
   useEffect(() => {
@@ -50,8 +49,6 @@ function AirdropDetailClient() {
       setCurrentSeasonIndex((prevIndex) => (prevIndex - 1 + airdrop.seasons.length) % airdrop.seasons.length);
     }
   };
-
-  const textColor = ['bg-accent-yellow'].includes(airdrop.color) ? 'text-black' : 'text-white';
   
   return (
     <div className={`relative min-h-screen p-4 md:p-8 ${airdrop.color}`}>
