@@ -127,16 +127,6 @@ function AirdropDetailClient() {
                     <p>Check back later for a full guide on how to farm this airdrop.</p>
                 </div>
             )}
-
-            <div className="mt-8 bg-gray-100 border-2 border-black p-4 text-center">
-                <h3 className="font-headline text-2xl uppercase text-black mb-4">FUNDING INFO</h3>
-                <div className="flex justify-center items-center gap-3">
-                    <div>
-                        <p className="uppercase text-gray-600 font-bold text-sm">RAISED</p>
-                        <p className="font-headline text-4xl text-black -mt-1">{airdrop.raised}</p>
-                    </div>
-                </div>
-            </div>
           </div>
           
           <div className="p-6 md:p-8 border-t-4 border-black">
