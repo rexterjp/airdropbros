@@ -18,32 +18,28 @@ import { Separator } from '@/components/ui/separator';
 const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'RETRO', 'FAUCET'];
 const ITEMS_PER_PAGE = 12;
 
-const CollabStrip = () => (
-    <div className="bg-black text-white font-body font-bold uppercase border-b-4 border-black py-2 text-sm md:text-base">
-        <div className="flex items-center justify-center animate-marquee-slow whitespace-nowrap">
-            <div className="flex-shrink-0 flex items-center mx-8">
-                <span>Airdrop Bros ID</span>
-                <X className="w-5 h-5 mx-4 text-primary" />
-                <span>Catatan Harian Kripto</span>
-            </div>
-            <div className="flex-shrink-0 flex items-center mx-8">
-                <span>Airdrop Bros ID</span>
-                <X className="w-5 h-5 mx-4 text-primary" />
-                <span>Catatan Harian Kripto</span>
-            </div>
-            <div className="flex-shrink-0 flex items-center mx-8">
-                <span>Airdrop Bros ID</span>
-                <X className="w-5 h-5 mx-4 text-primary" />
-                <span>Catatan Harian Kripto</span>
-            </div>
-            <div className="flex-shrink-0 flex items-center mx-8">
-                <span>Airdrop Bros ID</span>
-                <X className="w-5 h-5 mx-4 text-primary" />
-                <span>Catatan Harian Kripto</span>
+const topTokens = [
+  "BTC", "ETH", "SOL", "BNB", "XRP", "DOGE", "TON", "ADA", "SHIB", "AVAX",
+  "TRX", "DOT", "LINK", "BCH", "NEAR", "LTC", "MATIC", "PEPE", "UNI", "ICP"
+];
+
+const CollabStrip = () => {
+    const marqueeContent = Array(4).fill(topTokens).flat();
+
+    return (
+        <div className="bg-black text-white font-body font-bold uppercase border-b-4 border-black py-2 text-sm md:text-base">
+            <div className="flex items-center justify-center animate-marquee-slow whitespace-nowrap">
+                {marqueeContent.map((token, index) => (
+                    <div key={index} className="flex-shrink-0 flex items-center mx-4">
+                        <span>{token}</span>
+                        <X className="w-5 h-5 mx-4 text-primary" />
+                    </div>
+                ))}
             </div>
         </div>
-    </div>
-);
+    );
+};
+
 
 export default function Home() {
   const router = useRouter();
@@ -85,7 +81,7 @@ export default function Home() {
           <Hero />
         </div>
         
-        <div className="mt-16 mb-16">
+        <div className="my-16">
           <BackedByMarquee />
         </div>
 
