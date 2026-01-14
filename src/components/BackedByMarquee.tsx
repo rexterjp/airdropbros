@@ -31,7 +31,7 @@ const logos = [
 
 const marqueeVariants = {
   animate: {
-    x: [0, -1 * logos.length * (192 + 32)], // w-48 (192px) + gap-8 (32px)
+    x: [0, -1 * logos.length * (192)], // w-48 (192px)
     transition: {
       x: {
         repeat: Infinity,
@@ -48,9 +48,12 @@ export function BackedByMarquee() {
 
   return (
     <section className="my-16">
+       <h2 className="font-headline text-3xl md:text-4xl uppercase text-center mb-8">
+        Backed By
+      </h2>
       <div className="w-full overflow-hidden bg-background py-8">
         <motion.div
-          className="flex gap-8 whitespace-nowrap"
+          className="flex gap-0 whitespace-nowrap"
           variants={marqueeVariants}
           animate="animate"
           whileHover={{
