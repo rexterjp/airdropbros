@@ -19,9 +19,8 @@ const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET'
 const ITEMS_PER_PAGE = 12;
 
 const CollabStrip = () => {
-    const collabText = "Airdrop Bros ID";
-    const collabText2 = "Airdrop Barbarian";
-    const marqueeContent = Array(10).fill(null);
+    const collabText = "kaum surya dilarang masuk";
+    const marqueeContent = Array(20).fill(null);
 
     return (
         <div className="bg-primary text-primary-foreground font-body font-bold uppercase border-b-4 border-black py-2 text-sm md:text-base">
@@ -29,9 +28,6 @@ const CollabStrip = () => {
                 {marqueeContent.map((_, index) => (
                     <div key={index} className="flex-shrink-0 flex items-center mx-4">
                         <span>{collabText}</span>
-                        <X className="w-5 h-5 mx-4 text-white" />
-                        <span>{collabText2}</span>
-                         <X className="w-5 h-5 mx-4 text-white" />
                     </div>
                 ))}
             </div>
