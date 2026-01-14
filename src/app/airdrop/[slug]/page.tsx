@@ -89,7 +89,7 @@ function AirdropDetailClient() {
                 </div>
            )}
 
-          <div className="bg-white border-4 border-black shadow-[8px_8px_0px_#000] w-full max-w-2xl mx-auto">
+          <div className="bg-white border-4 border-black shadow-[8px_8px_0px_#000] w-full max-w-2xl mx-auto mb-16">
             <div className="relative p-6 md:p-8 border-b-4 border-black">
               <div className="absolute top-4 right-4 z-20 hidden lg:block">
                 <QuickLinks direction="vertical" />
