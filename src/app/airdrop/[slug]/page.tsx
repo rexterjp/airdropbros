@@ -59,6 +59,11 @@ function AirdropDetailClient() {
          </Link>
       </div>
 
+      <div className="absolute top-4 right-4 z-20 md:hidden">
+          <QuickLinks direction="horizontal-mobile" />
+      </div>
+
+
       <div className={`relative min-h-screen p-4 md:p-8 ${airdrop.color}`}>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(0,0,0,0.08)_1px,_transparent_1px)] bg-[length:20px_20px] opacity-50"></div>
       
@@ -163,13 +168,6 @@ function AirdropDetailClient() {
           )}
         </div>
         
-         {airdrop.seasons.length > 1 && (
-            <div className="md:hidden mt-8">
-                <div className="lg:hidden w-full max-w-xs mx-auto px-4">
-                  <QuickLinks direction="horizontal" />
-                </div>
-            </div>
-         )}
       </div>
     </div>
   );

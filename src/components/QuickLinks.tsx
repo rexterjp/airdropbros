@@ -10,18 +10,20 @@ const links = [
 ]
 
 interface QuickLinksProps {
-    direction?: 'horizontal' | 'vertical';
+    direction?: 'horizontal' | 'vertical' | 'horizontal-mobile';
 }
 
 export function QuickLinks({ direction = 'horizontal' }: QuickLinksProps) {
     const containerClasses = {
         horizontal: "flex flex-wrap justify-center items-center gap-2 bg-background p-2 border-4 border-black shadow-hard rounded-md",
-        vertical: "flex flex-col items-stretch justify-center gap-2"
+        vertical: "flex flex-col items-stretch justify-center gap-2",
+        "horizontal-mobile": "flex flex-wrap justify-end items-center gap-2"
     };
 
     const linkClasses = {
         horizontal: "flex items-center gap-2 font-headline uppercase px-3 py-1 text-sm md:px-4 md:py-2 md:text-base border-4 border-black transition-all duration-200 bg-background text-black hover:bg-muted hover:scale-105 active:scale-95",
-        vertical: "flex items-center gap-2 font-headline uppercase px-3 py-1 text-sm border-4 border-black transition-all duration-200 bg-background text-black hover:bg-muted hover:scale-105 active:scale-95"
+        vertical: "flex items-center gap-2 font-headline uppercase px-3 py-1 text-sm border-4 border-black transition-all duration-200 bg-background text-black hover:bg-muted hover:scale-105 active:scale-95",
+        "horizontal-mobile": "flex items-center justify-center p-2 border-4 border-black bg-black text-white transition-all duration-200 hover:bg-white hover:text-black active:scale-95"
     }
 
     return (
@@ -32,8 +34,10 @@ export function QuickLinks({ direction = 'horizontal' }: QuickLinksProps) {
                     href={link.href}
                     target="_blank"
                     className={linkClasses[direction]}
+                    title={link.text}
                 >
-                   {link.icon} {link.text}
+                   {link.icon} 
+                   <span className={direction === 'horizontal-mobile' ? 'sr-only' : ''}>{link.text}</span>
                 </Link>
             ))}
         </div>
