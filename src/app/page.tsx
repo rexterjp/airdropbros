@@ -16,7 +16,7 @@ import { useRouter } from 'next/navigation';
 import { X } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
-const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'RETRO', 'FAUCET'];
+const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'RETRO', 'FAUCET', 'GAMEFI'];
 const ITEMS_PER_PAGE = 12;
 
 const CollabStrip = () => {
@@ -71,6 +71,7 @@ export default function Home() {
 
   return (
     <div className="relative overflow-x-hidden bg-background min-h-screen">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(0,0,0,0.04)_1px,_transparent_1px)] bg-[length:16px_16px] opacity-70"></div>
       <CollabStrip />
       <main className="relative z-10">
         <div className="mx-auto max-w-7xl px-4 py-8 md:px-6 lg:px-8">
