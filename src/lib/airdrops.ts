@@ -40,7 +40,7 @@ const nexiraStrategy: StrategyStep[] = [
 ];
 
 const allscaleStrategy: StrategyStep[] = [
-    { title: 'Daftar & Verifikasi Email', description: 'Kunjungi situs Allscale, masukkan email Anda, dan selesaikan proses verifikasi.', action: { text: 'DAFTAR DI SINI', url: 'https://dashboard.allscale.io/pay/register?code=Z9UL3bqPSwxdDuBOQMoOi8lMuBF466-F5JljFqMgJ1qRltUpAcczI3Fp0UGLvTCcokrncw==' } },
+    { title: 'Daftar & Verifikasi Email', description: 'Kunjungi situs Allscale, masukkan email Anda, dan selesaikan proses verifikasi.', action: { text: 'DAFTAR DI SINI', url: 'https://dashboard.allscale.io/pay/register' } },
     { title: 'Verifikasi Email di Pengaturan', description: 'Masuk ke menu "Setting" dan pastikan email Anda sudah terverifikasi.' },
     { title: 'Selesaikan Tugas di Reward', description: 'Buka halaman "Reward" dan selesaikan semua tugas yang tersedia untuk mendapatkan Poin AS.' },
     { title: 'Selesai', description: 'Pantau terus untuk tugas-tugas baru. Semoga JP!' },
@@ -85,3 +85,4 @@ export const airdrops: Airdrop[] = [
     seasons: [{ title: "AllScale Wallet Airdrop", strategy: allscaleStrategy }],
   },
 ];
+
