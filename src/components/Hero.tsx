@@ -1,5 +1,4 @@
 
-
 import { X } from "lucide-react";
 
 export function Hero() {
@@ -17,6 +16,9 @@ export function Hero() {
         <br />
         <span className="text-stroke">Bros ID</span>
       </h1>
+      <p className="font-body text-base md:text-lg mt-8 max-w-2xl mx-auto">
+        Semua airdrop yang ada disini sudah melewati riset & filter untuk meminimalisir resiko scam. Tetap DYOR.
+      </p>
     </header>
   );
 }
