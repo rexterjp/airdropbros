@@ -16,6 +16,13 @@ export function Hero() {
         <br />
         <span className="text-stroke">Bros ID</span>
       </h1>
+      <div className="relative z-10 flex justify-center items-center gap-4 mt-6">
+          <span className="w-16 h-1 bg-primary"></span>
+          <h2 className="font-headline text-2xl md:text-4xl uppercase text-black">
+              X Airdrop Barbarian
+          </h2>
+          <span className="w-16 h-1 bg-primary"></span>
+      </div>
       <p className="font-body text-base md:text-lg mt-8 max-w-2xl mx-auto">
         Semua airdrop yang ada disini sudah melewati riset & filter untuk meminimalisir resiko scam. Tetap DYOR.
       </p>
