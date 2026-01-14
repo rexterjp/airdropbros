@@ -12,27 +12,26 @@ import { Founders } from '@/components/Founders';
 import { Pagination } from '@/components/Pagination';
 import { CommunityCallout } from '@/components/CommunityCallout';
 import { useRouter } from 'next/navigation';
-import { CircleDollarSign, Star } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
 const ALL_CATEGORIES: (AirdropCategory | 'ALL')[] = ['ALL', 'TESTNET', 'MAINNET', 'RETRO', 'FAUCET'];
 const ITEMS_PER_PAGE = 12;
 
-const topTokens = [
-  "BTC", "ETH", "SOL", "BNB", "XRP", "DOGE", "TON", "ADA", "SHIB", "AVAX",
-  "TRX", "DOT", "LINK", "BCH", "NEAR", "LTC", "MATIC", "PEPE", "UNI", "ICP"
-];
-
 const CollabStrip = () => {
-    const marqueeContent = Array(4).fill(topTokens).flat();
+    const collabText = "Airdrop Bros ID";
+    const collabText2 = "Airdrop Barbarian";
+    const marqueeContent = Array(10).fill(null);
 
     return (
-        <div className="bg-black text-white font-body font-bold uppercase border-b-4 border-black py-2 text-sm md:text-base">
+        <div className="bg-primary text-primary-foreground font-body font-bold uppercase border-b-4 border-black py-2 text-sm md:text-base">
             <div className="flex items-center justify-center animate-marquee-slow whitespace-nowrap">
-                {marqueeContent.map((token, index) => (
+                {marqueeContent.map((_, index) => (
                     <div key={index} className="flex-shrink-0 flex items-center mx-4">
-                        <span>{token}</span>
-                        <CircleDollarSign className="w-5 h-5 mx-4 text-primary" />
+                        <span>{collabText}</span>
+                        <X className="w-5 h-5 mx-4 text-white" />
+                        <span>{collabText2}</span>
+                         <X className="w-5 h-5 mx-4 text-white" />
                     </div>
                 ))}
             </div>
